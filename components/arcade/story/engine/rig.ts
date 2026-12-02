@@ -17,7 +17,7 @@ interface Look {
   tall: number;
 }
 
-const LOOKS: Record<Kind, Look> = {
+export const LOOKS: Record<Kind, Look> = {
   you: { body: C.cobalt, legs: C.coral, skin: C.skin[1], width: 44, tall: 1 },
   chintu: { body: C.sun, legs: C.muted, skin: C.skin[1], width: 52, tall: 0.96 },
   sen: { body: C.lilac, legs: C.muted, skin: C.skin[0], width: 42, tall: 1.15 },

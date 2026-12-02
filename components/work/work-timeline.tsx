@@ -99,7 +99,7 @@ function RoleItem({ ev, seg }: { ev: Extract<TimelineEvent, { kind: "role" }>; s
               </ul>
             </div>
             <div className="wt-hard">
-              <h3 className="font-bold text-[1rem]">The hard part</h3>
+              <h3 className="font-bold text-[1rem]">What was difficult</h3>
               <p className="mt-2 text-[15.5px] leading-relaxed">{r.extra.hardPart}</p>
               <p className="mt-3 text-[15.5px] leading-relaxed">
                 <span className="highlight font-medium">{r.extra.lesson}</span>
@@ -210,7 +210,7 @@ function NowItem({ ev, seg }: { ev: Extract<TimelineEvent, { kind: "now" }>; seg
         </div>
         <p className="mt-3 text-[1.05rem] max-w-[52ch]">
           <span className="md:hidden">{ev.date}. </span>
-          Product Engineer 2 at Wokay, Hyderabad. {site.now.replace(/^Right now: /, "")}
+          Product Engineer 2 at Wokay, Hyderabad. {site.now}
         </p>
       </div>
     </li>

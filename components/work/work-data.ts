@@ -31,8 +31,8 @@ export const roleExtras: Record<string, RoleExtra> = {
     start: "Apr 2023",
     teaser: "Company site and edtech UI",
     hardPart:
-      "My first code that strangers would use. A page looked right at one width and fell apart at the next, so a lot of the job was responsive layouts and learning to ask the design team before guessing.",
-    lesson: "Mobile first is not a preference. It is where the layout breaks.",
+      "This was my first code that strangers would use. A page looked right at one width and fell apart at the next, so I spent a lot of time on responsive layouts and learned to ask the design team before guessing.",
+    lesson: "Start with the phone, because that is where the layout breaks.",
   },
   echo: {
     color: 2,
@@ -41,18 +41,18 @@ export const roleExtras: Record<string, RoleExtra> = {
     start: "Jul 2023",
     teaser: "Data dashboards",
     hardPart:
-      "Charts are easy until the data shows up as a spreadsheet somebody exported by hand. The hard part was turning xlsx files into shapes Highcharts could draw, and keeping a dashboard readable when the numbers changed shape.",
-    lesson: "Most frontend work is data work with a UI on top.",
+      "Charts are easy until the data shows up as a spreadsheet somebody exported by hand. I had to turn xlsx files into something Highcharts could draw, and keep the dashboard readable when the numbers changed shape.",
+    lesson: "Most of my frontend work turned out to be cleaning up data.",
   },
   socialx: {
     color: 3,
     visual: "feed",
-    chapter: "A product frontend from zero",
+    chapter: "A frontend from zero",
     start: "Oct 2024",
     teaser: "Frontend from zero",
     hardPart:
-      "There was no codebase. Folder structure, data fetching, how a feed updates when someone you follow posts: every decision was mine. The hard part was real-time. New posts, likes and follows arrive while the user is scrolling, and the screen has to stay calm.",
-    lesson: "Design the state before the screens.",
+      "There was no code to start from, so I decided everything from the folders to how a feed updates when someone you follow posts. Live updates were the toughest to get right. New posts, likes and follows arrive while you are scrolling, and the page must not jump.",
+    lesson: "Decide how the data moves before drawing the screens.",
   },
   wokay: {
     color: 1,
@@ -61,8 +61,8 @@ export const roleExtras: Record<string, RoleExtra> = {
     start: "Jan 2025",
     teaser: "Tasks, chat, notifications, live tracking",
     hardPart:
-      "Everything here has a failure mode that only shows up on a real phone. A task list that must stay fast however long it gets. Drag-and-drop that must land in the right status every time. A notification that has to reach the right person once, not three times. Location tracking that must not drain the battery.",
-    lesson: "Test on real Android devices, and design the quiet path as carefully as the busy one.",
+      "Problems here tend to show up only on a real phone. A task list has to stay fast however long it gets, and a dragged task has to land in the right status every time. A notification should reach the right person once, and location tracking can't be allowed to drain the battery.",
+    lesson: "Test on real Android phones, and check what happens when nothing is going on as carefully as when a lot is.",
   },
 };
 
@@ -121,7 +121,7 @@ export const timelineEvents: TimelineEvent[] = [
     id: "ev-talktofriend",
     date: "Apr 2026",
     projectId: "talktofriend",
-    what: "v0.1.0. WebRTC mesh for small rooms, mediasoup SFU at five and up.",
+    what: "v0.1.0. Small rooms connect directly, and rooms of five and up go through a mediasoup server.",
   },
   {
     kind: "side",
@@ -135,35 +135,35 @@ export const timelineEvents: TimelineEvent[] = [
     id: "ev-talktofriend-go",
     date: "Jul 2026",
     projectId: "talktofriend",
-    what: "Go SFU backend, CSP hardening and a load test: 1,500 connections, zero errors.",
+    what: "A second media server in Go, tighter browser security, and a load test with 1,500 connections and zero errors.",
   },
   {
     kind: "side",
     id: "ev-paisaflow",
     date: "Aug 2026",
     projectId: "paisaflow",
-    what: "Offline-first expense tracker in React Native. All data on the phone.",
+    what: "An expense tracker in React Native that works offline. All data stays on the phone.",
   },
   {
     kind: "mark",
     id: "mark-tracking",
     date: "Sep 2026",
     title: "Geo module research starts at Wokay",
-    what: "Device Tracker: a test bed for live location on real phones. Fused location, self-hosted OSRM routing, and what tracking costs per user.",
+    what: "Device Tracker: a place to test live location on real phones, route with our own OSRM server, and work out what tracking costs per user.",
   },
   {
     kind: "side",
     id: "ev-essl",
     date: "Sep 2026",
     projectId: "essl-adms-gateway",
-    what: "A Go service that speaks the ADMS push protocol biometric devices use. First commit to live in two days.",
+    what: "A Go service that talks to fingerprint machines over their ADMS protocol. First commit to live in two days.",
   },
   {
     kind: "side",
     id: "ev-post-room",
     date: "Oct 2026",
     projectId: "post-room",
-    what: "An HR inbox agent in Rust that drafts but never sends on its own. Shipped.",
+    what: "An HR inbox helper in Rust that writes drafts and never sends on its own. Shipped.",
   },
   { kind: "now", id: "now", date: "Oct 2026" },
 ];
@@ -185,8 +185,8 @@ export interface GrowthRow {
 export const growthRows: GrowthRow[] = [
   { label: "React, Next.js and Tailwind UI", from: 1, to: 4, ongoing: true },
   { label: "Charts and spreadsheet data", from: 2, to: 2 },
-  { label: "A whole product frontend, owned", from: 3, to: 4, ongoing: true },
-  { label: "Real-time features", from: 3, to: 4, ongoing: true },
+  { label: "Owning a whole frontend", from: 3, to: 4, ongoing: true },
+  { label: "Features that update live", from: 3, to: 4, ongoing: true },
   { label: "Notifications and live location", from: 4, to: 4, ongoing: true },
   { label: "Mobile: React Native, Android, iOS", from: 4, to: 4, ongoing: true },
   { label: "Go and Rust, on the side", from: 4, to: 4, ongoing: true },
@@ -210,9 +210,9 @@ export const capabilities: Capability[] = [
   {
     icon: "pulse",
     color: 3,
-    title: "Real-time product frontends",
+    title: "Screens that update live",
     evidence:
-      "Feeds that update while you scroll at Social X. The task and chat modules at Wokay, owned end to end on the frontend.",
+      "At Social X I built feeds that update while you scroll. At Wokay I own the frontend of the task and chat modules.",
     proof: [
       { label: "Social X", href: "#socialx" },
       { label: "Wokay", href: "#wokay" },
@@ -221,9 +221,9 @@ export const capabilities: Capability[] = [
   {
     icon: "video",
     color: 5,
-    title: "Calling on WebRTC",
+    title: "Video calls",
     evidence:
-      "TalkToFriend, my own project: P2P mesh up to four people, a mediasoup SFU from five, load tested to 1,500 connections.",
+      "TalkToFriend is my own project, built on WebRTC. Up to four people connect directly, and from five the call goes through a mediasoup server. Load tested to 1,500 connections.",
     proof: [{ label: "TalkToFriend", href: "/projects#talktofriend" }],
   },
   {
@@ -231,7 +231,7 @@ export const capabilities: Capability[] = [
     color: 4,
     title: "Live location on real phones",
     evidence:
-      "The geo module at Wokay: background tracking in React Native, designed around battery life on real Android phones. Researched with Device Tracker: fused location, self-hosted OSRM routing, and cost per user.",
+      "At Wokay I work on background tracking in React Native that goes easy on the battery of real Android phones. I used Device Tracker to research location sources, routes on our own OSRM server, and cost per user.",
     proof: [
       { label: "Wokay", href: "#wokay" },
     ],
@@ -241,7 +241,7 @@ export const capabilities: Capability[] = [
     color: 2,
     title: "Talking to odd devices",
     evidence:
-      "Device integrations: a Go service that speaks the ADMS push protocol biometric devices use, stores every raw request and answers exactly what the device expects. Live two days after the first commit.",
+      "I wrote a Go service that talks to fingerprint machines over their ADMS protocol. It saves every raw request and answers exactly the way the device expects. Live two days after the first commit.",
     proof: [{ label: "ADMS Device Gateway", href: "/projects#essl-adms-gateway" }],
   },
   {
@@ -249,7 +249,7 @@ export const capabilities: Capability[] = [
     color: 6,
     title: "Lists that stay fast",
     evidence:
-      "Long task lists and drag-and-drop that stays correct across custom statuses at Wokay. Data dashboards at Echo. I write about frontend performance too.",
+      "At Wokay I keep long task lists fast and drag-and-drop correct when teams make their own statuses. At Echo I built data dashboards. I also write about frontend performance.",
     proof: [
       { label: "Wokay", href: "#wokay" },
       { label: "Writing", href: "/blog" },
@@ -260,7 +260,7 @@ export const capabilities: Capability[] = [
     color: 1,
     title: "Backends when the product needs one",
     evidence:
-      "Go for the device gateway, Rust for Post Room with 895 tests behind it, SQLite for most of it. Enough to own a feature end to end.",
+      "The device gateway is in Go. Post Room is in Rust, with 895 tests behind it. Most of it runs on SQLite. I can take a feature from the screen to the database.",
     proof: [
       { label: "Post Room", href: "/projects#post-room" },
       { label: "ADMS Device Gateway", href: "/projects#essl-adms-gateway" },

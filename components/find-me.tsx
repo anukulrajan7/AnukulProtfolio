@@ -68,7 +68,7 @@ export function FindMe({ className = "" }: { className?: string }) {
                   <Icon size={20} />
                 </span>
                 <span className="mt-4 font-bold text-[1.1rem] group-hover:text-accent transition-colors">{label}</span>
-                <span className="mt-0.5 text-[14px] text-muted break-all">{handle}</span>
+                <span className="mt-0.5 text-[13px] text-muted [overflow-wrap:anywhere]">{handle}</span>
                 <span className="mt-3 text-[14.5px] leading-snug">{note}</span>
               </a>
             </li>

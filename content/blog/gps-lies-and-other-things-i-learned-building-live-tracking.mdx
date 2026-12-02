@@ -4,27 +4,27 @@ date: "2026-10-14"
 summary: "Notes from working on live location tracking on real phones. Most of what I learned was about not trusting the dots."
 ---
 
-Lately I have been spending a lot of time around live location tracking. Not the API-level view where you call a library and get a lat-long, but the whole chain, phone to server to a line on a map. These are the lessons that stuck, written down in plain words so I do not forget them.
+Lately I have been spending a lot of time around live location tracking, from the phone to the server to a line on a map. I am writing the lessons down in plain words so I do not forget them.
 
 The first one is that a phone does not know where it is. It has a guess, and a number telling you how bad the guess is.
 
 ## A GPS point is a circle, not a dot
 
-Every fix the phone gives you has a latitude, a longitude, a timestamp, maybe a speed, and something called horizontal accuracy. That accuracy number is a radius. On Android it is a confidence radius, meaning the real position is inside that circle roughly two times out of three. Not always. Two out of three.
+Every fix the phone gives you has a latitude, a longitude, a timestamp, maybe a speed, and something called horizontal accuracy. That accuracy number is a radius. On Android it is a confidence radius, meaning the real position is inside that circle roughly two times out of three.
 
-Indoors, or between tall buildings, the phone quietly stops leaning on satellites and falls back to Wi-Fi or cell towers. Those fixes are easy to spot because the accuracy comes out as a suspiciously round number and the same coordinate often repeats several times in a row. A decent share of fixes on a normal day will simply be poor.
+Indoors, or between tall buildings, the phone stops leaning on satellites and falls back to Wi-Fi or cell towers. Those fixes are easy to spot because the accuracy comes out as a suspiciously round number and the same coordinate often repeats several times in a row. A decent share of fixes on a normal day will simply be poor.
 
 Background limits make it worse. When the phone sleeps, Android can throttle how often your app gets a location. If your logic treats a long silence as proof that someone went somewhere new, battery saving alone can invent movement that never happened.
 
-The habit I settled on is to store every fix and decide what to draw later. Imprecise points can be counted and hidden behind a toggle, something like "a few imprecise locations not shown". Filtering belongs at display time, not at write time. The raw data is the truth and I do not touch it.
+The habit I settled on is to store every fix and decide what to draw later. Imprecise points can be counted and hidden behind a toggle, something like "a few imprecise locations not shown". I filter when drawing and never when saving, so the raw data stays untouched.
 
 ## Sampling by how the phone is moving
 
-The first instinct is a fixed interval. Take a fix every ten seconds, done. That drains the battery when the phone sits on a desk for hours, and it is still too slow to show a turn when you are in a vehicle.
+The first instinct is a fixed interval, one fix every ten seconds. That drains the battery when the phone sits on a desk for hours, and it is still too slow to show a turn when you are in a vehicle.
 
 What works better is choosing the interval from a motion state. Still, walking, in a vehicle, and maybe one more for when someone is actively watching the live map. Still means rare fixes with a minimum distance. Walking is more frequent. Vehicle is more frequent again. Low battery should drop you one level.
 
-The part that takes care is the switching. If you change state instantly in both directions, a red light turns a vehicle into still, then back to vehicle, then still again. So the move up to a more active state is immediate, because you do not want to miss the start of a drive. The move down waits until the signal has held steady for a while. That small delay is hysteresis, and it removes most of the flicker.
+Switching needs care. If you change state instantly in both directions, a red light turns a vehicle into still, then back to vehicle, then still again. So the move up to a more active state is immediate, because you do not want to miss the start of a drive. The move down waits until the signal has held steady for a while. That small delay is hysteresis, and it removes most of the flicker.
 
 ```ts
 function nextState(current: State, signal: State, stableForMs: number): State {
@@ -38,23 +38,21 @@ The signal can come from the OS activity recognition API combined with plain spe
 
 ## Android does not want your service alive
 
-This is the boring, painful part nobody writes about enough.
-
-To keep tracking in the background on Android you generally need a foreground service with a visible notification. The user sees it all day. There is no way around that and honestly there should not be.
+To keep tracking in the background on Android you generally need a foreground service with a visible notification. The user sees it all day. There is no way around that, and I do not think there should be.
 
 Then you need to survive a reboot. You need to notice when the service is alive but the location callback has stopped firing. You need to guide the user toward unrestricted battery usage, and on many phones sold in India, toward the manufacturer's own autostart setting, which lives in a different place on every brand.
 
-And permissions have their own trap. Background location can be declared in the manifest and still not be granted, so the app has to handle both cases honestly.
+Permissions have a catch too. Background location can be declared in the manifest and still not be granted, so the app has to handle both cases.
 
 ## Write to disk first, upload later
 
 It is tempting to upload a fix the moment you get it. Then someone walks through a basement parking lot and a chunk of the trip is gone.
 
-The safer shape is to write every event to local storage on the phone first. Upload is a separate job that reads from that storage in batches. If an upload fails, back off exponentially and honour Retry-After if the server sends it. The network must never decide whether a point gets recorded. Record always, sync whenever.
+The safer shape is to write every event to local storage on the phone first. Upload is a separate job that reads from that storage in batches. If an upload fails, back off exponentially and honour Retry-After if the server sends it. The network must never decide whether a point gets recorded.
 
 ## Make ingest safe to retry
 
-Retries are guaranteed on mobile networks, so the server has to be idempotent. The client generates an id per event, and inserting the same id twice does nothing. If the phone resends a batch, the server acknowledges it and nothing doubles.
+Retries are guaranteed on mobile networks, so the server has to be idempotent, which means getting the same event twice changes nothing. The client generates an id per event, and the insert skips an id it has already seen. If the phone resends a batch, the server still acknowledges it.
 
 ```sql
 insert into events (event_id, device_id, recorded_at, received_at, payload)
@@ -76,7 +74,7 @@ A better rule is to name a cause only when the data proves it, for example an ex
 
 For the line itself, it helps to check whether the distance is plausible for the time elapsed. A walkable distance can get a dotted line marked as having no readings. A distance only a vehicle could cover can get a lighter route marked as likely. An impossible speed should get no line at all, just a flag.
 
-A wrong line that looks confident is worse than an honest gap. I keep coming back to that.
+I would rather show a gap than a wrong line that looks confident.
 
 ## Cleaning the path
 

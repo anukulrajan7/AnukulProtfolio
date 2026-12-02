@@ -7,10 +7,10 @@ export function WorkCta({ className = "" }: { className?: string }) {
     <section aria-labelledby="work-cta" className={`card bg-sun text-ink p-7 md:p-10 grid gap-6 md:grid-cols-12 md:items-center ${className}`}>
       <div className="md:col-span-8">
         <h2 id="work-cta" className="display text-[2rem] md:text-[2.8rem] max-w-[18ch]">
-          Hiring for something real-time, mobile, or just hard?
+          Hiring for live apps, mobile, or something tricky?
         </h2>
         <p className="mt-4 text-[1.05rem] max-w-[50ch]">
-          The résumé has the dates and the stack per role. One email is enough for the rest. I read every one.
+          The résumé has the dates and the tools I used in each role. For anything else, send me an email. I read every one.
         </p>
       </div>
       <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-3 md:items-end">

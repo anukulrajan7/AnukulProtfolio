@@ -5,7 +5,7 @@ import "@/components/arcade/story/story.css";
 export const metadata: Metadata = {
   title: "The Long Way to OK",
   description:
-    "A short 2D walk-and-touch story game about five developers, before AI and after. Hand-drawn in code, plain TypeScript and Canvas.",
+    "A short 2D story game about five developers, before AI and after. Drawn in code with plain TypeScript and Canvas.",
   alternates: { canonical: "/arcade/story" },
 };
 

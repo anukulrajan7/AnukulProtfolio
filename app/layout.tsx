@@ -8,12 +8,12 @@ import { bricolage, kalam, martianMono } from "./fonts";
 import "./globals.css";
 
 const description =
-  "Anukul Raj is a product engineer in Hyderabad. Video calls, live location tracking, device gateways, and the interfaces around them. Work, projects and notes.";
+  "Anukul Raj, Product Engineer 2 at Wokay, Hyderabad.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Anukul Raj, Product Engineer in Hyderabad",
+    default: "Anukul Raj, Product Engineer 2 in Hyderabad",
     template: "%s | Anukul Raj",
   },
   description,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": `${site.url}/rss` },
   },
   openGraph: {
-    title: "Anukul Raj, Product Engineer",
+    title: "Anukul Raj, Product Engineer 2",
     description,
     url: site.url,
     siteName: "Anukul Raj",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anukul Raj, Product Engineer",
+    title: "Anukul Raj, Product Engineer 2",
     description,
     creator: "@R01202183Raj",
   },

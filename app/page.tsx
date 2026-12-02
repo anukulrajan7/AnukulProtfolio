@@ -22,7 +22,7 @@ export default function Home() {
     .filter((p): p is NonNullable<typeof p> => p !== undefined);
 
   return (
-    <div className="space-y-24 md:space-y-32">
+    <div className="space-y-16 md:space-y-20">
       {/* Hero */}
       <section className="grid grid-cols-12 gap-x-6 gap-y-12 md:gap-y-10 pt-2 md:pt-8">
         <div className="col-span-12 md:col-span-7 order-2 md:order-1">
@@ -87,7 +87,7 @@ export default function Home() {
           }
         />
         <p className="mt-3 text-muted max-w-[52ch]">
-          Side projects I run myself. Each one started with a question I couldn&apos;t answer from reading.
+          These are side projects I run myself. Each one started with a question I couldn&apos;t answer by reading.
         </p>
         <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {selected.map((p, i) => (
@@ -103,18 +103,17 @@ export default function Home() {
         </div>
         <div className="mt-6 md:mt-2 md:col-span-7 space-y-5 text-[1.1rem] leading-relaxed max-w-[58ch]">
           <p>
-            I&apos;ve been paid to write software for about three years. Mostly React for the first two. In
-            the last year, more Go, Rust and Android than I planned for.
+            I&apos;ve been paid to write software for about three years. The first two were mostly React. In the last
+            year I&apos;ve done more Go, Rust and Android than I planned for.
           </p>
           <p>
-            The work I like has a part that only shows up when things go wrong. A phone that lost signal. A
-            device that retries forever. An email that must not go out twice. I like being the person who
-            has already thought about that part.
+            I like thinking about what happens when things go wrong, like a phone losing signal, a device that
+            retries forever or an email that must not go out twice. I enjoy having an answer ready before it
+            happens.
           </p>
           <p>
-            At Wokay I own the task and chat modules of a real-time workspace, built the structure behind
-            notifications, and now work on the geo module: live location tracking in React Native. Evenings go to the
-            projects above.
+            At Wokay I own the task and chat modules, and I built the part that decides who gets which notification.
+            Now I work on live location tracking in React Native. My evenings go to the projects above.
           </p>
           <p className="text-muted">
             I read every message.{" "}
@@ -131,13 +130,13 @@ export default function Home() {
           name="Where I've worked"
           aside={
             <Link href="/work" className="hover:text-fg transition-colors underline decoration-2 underline-offset-4">
-              The whole story
+              More about each job
             </Link>
           }
         />
         <p className="mt-3 text-muted max-w-[52ch]">
-          Intern to product engineer in three and a half years. React UI first, then a product frontend from
-          zero, then chat, notifications and phones in pockets.
+          I went from intern to product engineer in three and a half years. I started with React screens, then built
+          a frontend from zero, then moved to chat, notifications and live location on phones.
         </p>
         <WorkList roles={roles} className="mt-10" />
       </section>
@@ -182,10 +181,10 @@ export default function Home() {
         <SectionHeading name="Games I made for fun" />
         <div className="mt-8 rounded-[16px] border-2 border-fg bg-sun text-ink p-7 md:p-10 grid md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8">
-            <h3 className="display text-[2rem] md:text-[2.8rem]">Three small games. No libraries.</h3>
+            <h3 className="display text-[2rem] md:text-[2.8rem]">Four small games</h3>
             <p className="mt-4 text-[1.05rem] max-w-[52ch]">
-              A block stacker, a vector shooter and a snake that thinks it is a GPS trail. Plain TypeScript on a
-              canvas. High scores stay in your browser.
+              There&apos;s a story about five developers, a block stacker, a space shooter and a snake that thinks it is a
+              GPS trail. I wrote them in plain TypeScript with no game libraries. Scores stay in your browser.
             </p>
           </div>
           <div className="md:col-span-4 flex md:justify-end">

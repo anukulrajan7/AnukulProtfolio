@@ -7,7 +7,7 @@ import { formatLongDate } from "@/lib/format";
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
   title: "Writing",
-  description: "Notes from building things: frontend, real-time systems, mistakes I keep making.",
+  description: "Notes from building things, mostly frontend work, live apps and mistakes I keep making.",
 };
 
 const bands = ["bg-p1", "bg-p2", "bg-p3", "bg-p4", "bg-p5", "bg-p6"];

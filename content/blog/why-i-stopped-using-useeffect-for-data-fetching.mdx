@@ -1,7 +1,7 @@
 ---
 title: "Why I Stopped Using useEffect for Data Fetching"
 date: "2025-08-10"
-summary: "useEffect works but creates race conditions, loading state bugs, and unnecessary complexity. There are better patterns now."
+summary: "useEffect works for fetching data, but it brings race conditions, loading state bugs and extra code. These are the patterns I use now."
 ---
 
 Every React tutorial starts with this:
@@ -14,11 +14,11 @@ useEffect(() => {
 }, []);
 ```
 
-It works. But it's a trap.
+It works, until one of these problems shows up.
 
 ## The problems
 
-**Race conditions.** If the dependency changes fast (search input, tab switches), multiple requests fire. The last response might not be from the last request.
+Race conditions come first. If the dependency changes fast (search input, tab switches), multiple requests fire, and the last response might not be from the last request.
 
 ```jsx
 // Bug: typing "react" fires 5 requests
@@ -30,15 +30,15 @@ useEffect(() => {
 }, [query]);
 ```
 
-**No cleanup.** You need an AbortController for cancellation. Most devs forget.
+There is also no cleanup. You need an AbortController to cancel a request, and most devs forget.
 
-**Loading and error states.** You end up with 3-4 state variables (`data`, `loading`, `error`, `isRefetching`) that are easy to get wrong.
+Then come the loading and error states. You end up with 3-4 state variables (`data`, `loading`, `error`, `isRefetching`) that are easy to get wrong.
 
-**Waterfalls.** Parent fetches, then renders children, then children fetch. Sequential when it could be parallel.
+And you get waterfalls: the parent fetches, then renders its children, then the children fetch. Those requests run one after another when they could run together.
 
 ## What I use instead
 
-**Server Components** (Next.js App Router). Data fetching happens on the server. No loading states. No race conditions. The component renders with data already available.
+I use Server Components in the Next.js App Router. The data is fetched on the server, so the component renders with it already there and needs no loading state. There are no race conditions either.
 
 ```tsx
 // Just works. No useEffect, no loading state.
@@ -48,7 +48,7 @@ export default async function Dashboard() {
 }
 ```
 
-**React Query / SWR** for client-side cases where you genuinely need it (real-time updates, optimistic mutations). They handle caching, deduplication, and race conditions.
+For cases that have to run in the browser (real-time updates, optimistic mutations), I use React Query or SWR. They handle caching, duplicate requests and race conditions.
 
 ```tsx
 function SearchResults({ query }) {
@@ -68,4 +68,4 @@ function SearchResults({ query }) {
 - DOM manipulation (focus, scroll position)
 - Syncing external stores
 
-For data fetching? Almost never anymore.
+I almost never use it for data fetching anymore.

@@ -15,11 +15,10 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <h2 className="display text-[2.4rem] md:text-[4rem] max-w-[16ch]">
-              Got a real-time problem? I&apos;d like to hear about it.
+              Want to work together? Email me.
             </h2>
             <p className="mt-5 text-[1.05rem] max-w-[46ch] text-[#C9CCFF] dark:text-[#2a2d55]">
-              Calls, tracking, odd devices, or a frontend that has to stay fast. One email is enough. I read
-              every one.
+              I read every email.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href={`mailto:${site.email}`} className="btn btn-sun">

@@ -41,7 +41,11 @@ export function Hud({ g, onPause }: { g: Game; onPause: () => void }) {
       <span className="lw-hud-left">
         <span className="lw-chapter">{chapter || "The Long Way to OK"}</span>
         <span className="lw-goal" aria-live="polite">
-          {goal ? `Goal: ${goal}` : ""}
+          {goal ? (
+            <>
+              <b>Goal</b> {goal}
+            </>
+          ) : null}
         </span>
       </span>
       <span className="lw-hud-right">
@@ -50,7 +54,7 @@ export function Hud({ g, onPause }: { g: Game; onPause: () => void }) {
             const k = keeps[i];
             const def = KEEPSAKES.find((d) => d.id === k);
             return (
-              <li key={i} className="lw-slot" data-new={k && k === fresh ? "1" : "0"} title={def ? `${def.name}. ${def.meaning}` : "Empty"}>
+              <li key={i} className="lw-slot" data-empty={def ? "0" : "1"} data-new={k && k === fresh ? "1" : "0"} title={def ? `${def.name}. ${def.meaning}` : "Empty"}>
                 {def ? <KeepIcon id={def.id} /> : null}
                 <span className="sr-only">{def ? def.name : "empty"}</span>
               </li>
@@ -204,6 +208,16 @@ export function Card({ g }: { g: Game }) {
   );
 }
 
+/** Up / Down (or W / S) walk through the choices. */
+function moveChoice(e: React.KeyboardEvent<HTMLElement>) {
+  const d = ["ArrowDown", "s", "S"].includes(e.key) ? 1 : ["ArrowUp", "w", "W"].includes(e.key) ? -1 : 0;
+  if (!d) return;
+  const items = [...e.currentTarget.querySelectorAll<HTMLElement>(".lw-choice")];
+  const at = items.indexOf(document.activeElement as HTMLElement);
+  items[(at + d + items.length) % items.length]?.focus({ preventScroll: true });
+  e.preventDefault();
+}
+
 /* ---------------- Controls: choices, suggestion, slot, stamps, action ---------------- */
 
 export function Controls({ g, compact }: { g: Game; compact: boolean }) {
@@ -223,7 +237,7 @@ export function Controls({ g, compact }: { g: Game; compact: boolean }) {
     <div className="lw-controls" data-compact={compact ? "1" : "0"}>
       {compact ? <Bubble g={g} anchored={false} /> : null}
       {choices ? (
-        <div className="lw-choices" role="group" aria-label={choices.prompt ?? "Choose what you say"}>
+        <div className="lw-choices" role="group" aria-label={choices.prompt ?? "Choose what you say"} onKeyDown={moveChoice}>
           {choices.prompt ? <p className="lw-choice-prompt">{choices.prompt}</p> : null}
           {choices.options.map((o, i) => (
             <button key={o.text} ref={i === 0 ? first : undefined} type="button" className="lw-choice" onClick={() => g.pick(i)}>

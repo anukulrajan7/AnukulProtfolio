@@ -8,7 +8,7 @@ export interface Actions {
   reject: boolean; // R edge
   inspect: boolean; // Q held (or long-press)
   pause: boolean; // Esc edge
-  num: number; // 1..3 edge, 0 = none
+  num: number; // 1..8 edge, 0 = none
   dx: number; // left/right edge, for menus and stamps
   any: boolean;
 }
@@ -63,7 +63,7 @@ export class Input {
       }
       return;
     }
-    const game = ["a", "d", "w", "s", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "e", " ", "Enter", "f", "q", "r", "Escape", "1", "2", "3"];
+    const game = ["a", "d", "w", "s", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "e", " ", "Enter", "f", "q", "r", "Escape", "1", "2", "3", "4", "5", "6", "7", "8"];
     if (!game.includes(k)) return;
     // Let a focused button handle Space/Enter itself (it will click).
     if (onButton && (k === " " || k === "Enter")) return;
@@ -96,7 +96,7 @@ export class Input {
       reject: e.has("r"),
       inspect: h.has("q") || this.touchInspect,
       pause: e.has("Escape"),
-      num: e.has("1") ? 1 : e.has("2") ? 2 : e.has("3") ? 3 : 0,
+      num: [1, 2, 3, 4, 5, 6, 7, 8].find((n) => e.has(String(n))) ?? 0,
       dx: e.has("a") || e.has("ArrowLeft") || e.has("w") || e.has("ArrowUp") ? -1 : e.has("d") || e.has("ArrowRight") || e.has("s") || e.has("ArrowDown") ? 1 : 0,
       any: e.size > 0,
     };
