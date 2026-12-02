@@ -181,9 +181,9 @@ export default function Home() {
         <SectionHeading name="Games I made for fun" />
         <div className="mt-8 rounded-[16px] border-2 border-fg bg-sun text-ink p-7 md:p-10 grid md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8">
-            <h3 className="display text-[2rem] md:text-[2.8rem]">Four small games</h3>
+            <h3 className="display text-[2rem] md:text-[2.8rem]">Five small games</h3>
             <p className="mt-4 text-[1.05rem] max-w-[52ch]">
-              There&apos;s a story about five developers, a block stacker, a space shooter and a snake that thinks it is a
+              There&apos;s a game about building a company, a story about five developers, a block stacker, a space shooter and a snake that thinks it is a
               GPS trail. I wrote them in plain TypeScript with no game libraries. Scores stay in your browser.
             </p>
           </div>
