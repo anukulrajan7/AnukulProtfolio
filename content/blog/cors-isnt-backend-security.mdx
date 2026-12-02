@@ -1,22 +1,20 @@
 ---
-title: "CORS Isn't Backend Security — And I Wish I Knew That Earlier"
+title: "CORS Isn't Backend Security, and I Wish I Knew That Earlier"
 date: "2025-10-15"
-summary: "I thought CORS was some kind of backend validation. I was wrong. Here's what it actually is and why it fails."
+summary: "I thought CORS was some kind of backend validation and I was wrong. It is a browser rule, and this is why it fails."
 ---
 
-For the longest time, I believed that CORS was some kind of backend validation — something that checked whether the server would "allow" my request or not.
+For the longest time, I believed that CORS was some kind of backend validation, something that checked whether the server would "allow" my request or not. I was wrong.
 
-But I was wrong.
+## What CORS is
 
-## What CORS actually is
+CORS is a security rule that the browser enforces to protect its users. The server doesn't block anything. The browser does.
 
-CORS is a **browser-enforced** security mechanism. It protects **users**, not servers. The server doesn't block anything. The browser does.
+When your frontend at `localhost:5173` makes a request to `api.example.com`, the browser checks the response headers. If the server doesn't include `Access-Control-Allow-Origin` with your origin, the browser refuses to show you the response.
 
-When your frontend at `localhost:5173` makes a request to `api.example.com`, the browser checks the response headers. If the server doesn't include `Access-Control-Allow-Origin` with your origin, the browser **refuses to show you the response**.
+The request still reaches the server, the server still processes it, and the response comes back. Then the browser throws it away.
 
-The request still reaches the server. The server still processes it. The response comes back. But the browser throws it away.
-
-## The preflight trap
+## The preflight request
 
 For non-simple requests (custom headers, `PUT`/`DELETE` methods, JSON content type), the browser sends an `OPTIONS` request first. This is the preflight.
 
@@ -29,7 +27,7 @@ fetch('https://api.example.com/data', {
 });
 ```
 
-If the server doesn't handle `OPTIONS` correctly, your actual request never fires. You see a CORS error, but the real issue is the preflight response.
+If the server doesn't handle `OPTIONS` correctly, your actual request never fires. You see a CORS error, but the problem is the preflight response.
 
 ## Why `*` doesn't always work
 
@@ -46,7 +44,7 @@ fetch('https://api.example.com/data', {
 
 1. Set specific origins in development and production
 2. Handle `OPTIONS` preflight on every endpoint
-3. Never assume CORS is "security" — it's access control for browsers
+3. Never treat CORS as server security, because it only controls what browsers show
 4. Test API calls with `curl` first to isolate browser vs server issues
 
-The key insight: if `curl` works but the browser doesn't, it's CORS. If `curl` also fails, it's your server.
+If `curl` works but the browser doesn't, it's CORS. If `curl` also fails, it's your server.

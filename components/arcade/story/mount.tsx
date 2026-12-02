@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const load = () => import("./game");
 const StoryGame = dynamic(load, {
@@ -16,13 +16,22 @@ const StoryGame = dynamic(load, {
 /** SSR'd poster; the game chunk loads only on Play (prefetched on hover/focus). */
 export function StoryMount() {
   const [play, setPlay] = useState(false);
-  if (play) return <StoryGame />;
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (play) box.current?.scrollIntoView({ block: "center" });
+  }, [play]);
+  if (play)
+    return (
+      <div ref={box}>
+        <StoryGame />
+      </div>
+    );
   return (
     <div className="lw-poster">
       <div className="lw-poster-inner">
         <p className="lw-kicker">a small story game</p>
         <p className="lw-poster-title">The Long Way to OK</p>
-        <p className="lw-poster-sub">A small game about learning to build things, in the years the machines learned too.</p>
+        <p className="lw-poster-sub">Five people who write code, before AI and after.</p>
         <button
           type="button"
           className="lw-btn lw-btn-primary"
@@ -32,7 +41,7 @@ export function StoryMount() {
         >
           Play
         </button>
-        <p className="lw-poster-meta">About 5 minutes · keyboard or touch · sound is off until you turn it on</p>
+        <p className="lw-poster-meta">About 3 minutes per person, 20 for all five · keyboard or touch · sound starts off</p>
       </div>
     </div>
   );

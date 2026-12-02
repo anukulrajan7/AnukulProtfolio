@@ -641,6 +641,13 @@ html.theme-ready .prose pre {
   }
 }
 
+.cv-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
 @page {
   size: A4;
   margin: 12mm 14mm;
@@ -653,7 +660,7 @@ html.theme-ready .prose pre {
     color: #000 !important;
     font-size: 12px;
   }
-  header,
+  header:not(.cv header),
   footer,
   .print\:hidden {
     display: none !important;
@@ -668,6 +675,7 @@ html.theme-ready .prose pre {
     padding: 0;
     background: #fff;
     box-shadow: none;
+    zoom: 0.86; /* keeps the CV on one A4 page */
   }
   .cv-grid {
     grid-template-columns: 120px 1fr;

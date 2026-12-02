@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { projects, roles, site, skills } from "@/lib/site-data";
+import { education, projects, roles, site, skills } from "@/lib/site-data";
 import { PrintButton } from "@/components/print-button";
 
 export const metadata: Metadata = {
   title: "CV",
-  description: "One-page CV of Anukul Raj, Product Engineer in Hyderabad. Print-ready.",
+  description: "One-page CV of Anukul Raj, Product Engineer 2 in Hyderabad. Print-ready.",
   alternates: { canonical: "/cv" },
   robots: { index: true, follow: true },
 };
@@ -22,20 +22,20 @@ export default function CvPage() {
     <div>
       <div className="print:hidden flex flex-wrap items-center justify-between gap-4 mb-8">
         <p className="text-[15px] text-muted">
-          One page. Prints to A4. The{" "}
+          One page. You can print it or{" "}
           <a href="/resume.pdf" className="text-accent-text font-medium underline decoration-2 underline-offset-4 hover:text-fg transition-colors">
-            older PDF
-          </a>{" "}
-          is still there.
+            download the PDF
+          </a>
+          .
         </p>
         <PrintButton />
       </div>
 
       <article className="cv card mx-auto bg-card text-fg">
-        <header className="cv-grid border-b-2 border-fg pb-5">
+        <header className="cv-head border-b-2 border-fg pb-5">
           <div>
             <h1 className="display text-[2.4rem] leading-none">Anukul Raj</h1>
-            <p className="mt-2 text-[15px]">Product Engineer · real-time web, mobile and the services behind them</p>
+            <p className="mt-2 text-[15px]">Product Engineer 2</p>
           </div>
           <ul className="text-[13.5px] text-fg flex flex-col gap-1 md:text-right">
             <li>Hyderabad, India</li>
@@ -57,10 +57,10 @@ export default function CvPage() {
         <section className="cv-grid pt-5">
           <h2 className="font-bold text-[15px]">Summary</h2>
           <p className="text-[14.5px] leading-relaxed">
-            Three years building products people use all day. At Wokay I own the task and chat modules of a
-            real-time workspace, built the structure behind notifications, and now work on the geo module: live
-            location tracking in React Native. After hours I write Go and Rust: a biometric device
-            gateway, an inbox agent that drafts but never sends on its own.
+            I have spent three years building products people use all day. At Wokay I own the task and chat modules,
+            built the part that decides who gets which notification, and now work on live location tracking in React
+            Native. After hours I write Go and Rust: a server for fingerprint machines, and an email helper that
+            writes drafts and never sends on its own.
           </p>
         </section>
 
@@ -106,6 +106,17 @@ export default function CvPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="cv-grid pt-5">
+          <h2 className="font-bold text-[15px]">Education</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <p className="text-[13.5px]">
+              <span className="font-bold">{education.degree}</span>
+              <span className="text-muted"> · {education.school}</span>
+            </p>
+            <span className="label">{education.span}</span>
+          </div>
         </section>
 
         <section className="cv-grid pt-5">

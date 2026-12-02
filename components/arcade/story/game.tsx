@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { audio } from "./engine/audio";
 import { clearSave, loadMemory, loadPrefs, loadSave } from "./engine/save";
+import { LOOKS } from "./engine/rig";
 import { Phone } from "./world/map";
 import { buildHome } from "./world/scenes";
 import { Game } from "./story/core";
@@ -29,7 +30,7 @@ export default function StoryGame() {
     const save = loadSave();
     const game = new Game(canvasRef.current!, hostRef.current!, root, loadPrefs(), !!save && save.checkpoint !== "done");
     // title backdrop: the home desk at night
-    game.setScene(buildHome(), 482);
+    game.setScene(buildHome(), 330); // desk sits right of the title text
     game.world.laptop = "code";
     game.env.evening = 1;
     game.env.light = false;
@@ -72,9 +73,56 @@ function Shell({ g, compact, rootRef }: { g: Game; compact: boolean; rootRef: Re
   useEffect(() => {
     rootRef.current?.setAttribute("data-text", prefs.textSize);
   }, [prefs.textSize, rootRef]);
+  useEffect(() => {
+    // The Motion setting covers the interface too, not only the canvas.
+    rootRef.current?.setAttribute("data-motion", g.reduced ? "reduced" : "full");
+  }, [prefs.motion, g, rootRef]);
+  useKeepFocus(g, rootRef);
   void compact;
   if (screen !== "play") return null;
   return <Hud g={g} onPause={() => g.setPaused(true)} />;
+}
+
+/**
+ * Clicking a choice removes the button that had focus, which drops focus to <body> and
+ * kills the keyboard. If the game owned focus, hand it back to the game.
+ */
+function useKeepFocus(g: Game, rootRef: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    let owned = root.contains(document.activeElement);
+    const onFocus = (e: FocusEvent) => {
+      owned = root.contains(e.target as Node);
+    };
+    const onPointer = (e: PointerEvent) => {
+      owned = root.contains(e.target as Node);
+    };
+    document.addEventListener("focusin", onFocus);
+    document.addEventListener("pointerdown", onPointer, true);
+    const unsub = g.ui.sub(() => {
+      requestAnimationFrame(() => {
+        const { screen, paused } = g.ui.get();
+        if (owned && screen === "play" && !paused && document.activeElement === document.body) root.focus({ preventScroll: true });
+      });
+    });
+    return () => {
+      document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("pointerdown", onPointer, true);
+      unsub();
+    };
+  }, [g, rootRef]);
+}
+
+/** Keeps Tab inside an open dialog. */
+function trapTab(e: React.KeyboardEvent<HTMLElement>) {
+  if (e.key !== "Tab") return;
+  const items = [...e.currentTarget.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input:not([disabled])")];
+  if (!items.length) return;
+  const edge = e.shiftKey ? items[0] : items[items.length - 1];
+  if (document.activeElement !== edge) return;
+  e.preventDefault();
+  (e.shiftKey ? items[items.length - 1] : items[0]).focus();
 }
 
 function StageLayer({ g, compact }: { g: Game; compact: boolean }) {
@@ -111,6 +159,7 @@ type Mode = "new" | "continue" | { only: string } | "finale";
 function start(g: Game, mode: Mode) {
   g.resetScripts();
   g.fresh = true;
+  g.taught = false;
   g.phone = new Phone();
   let from = "prologue";
   let only: string | undefined;
@@ -136,6 +185,31 @@ function start(g: Game, mode: Mode) {
   void runSlice(g, from, only);
 }
 
+/** Small portraits in the same colours the rig draws each person with. */
+const FACES: Record<string, { body: string; skin: string }> = Object.fromEntries(
+  (
+    [
+      ["meera", "manager"],
+      ["sen", "sen"],
+      ["ravi", "walker"],
+      ["zoya", "zoya"],
+      ["anukul", "you"],
+    ] as const
+  ).map(([id, kind]) => [id, { body: LOOKS[kind].body, skin: LOOKS[kind].skin }]),
+);
+
+function Face({ id }: { id: string }) {
+  const f = FACES[id];
+  return (
+    <svg className="lw-face" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M5 40c0-9 6-13 15-13s15 4 15 13z" fill={f.body} stroke="#121217" strokeWidth="2.5" />
+      <circle cx="20" cy="17" r="11" fill={f.skin} stroke="#121217" strokeWidth="2.5" />
+      <path d="M9 16C9 8 14 5 20 5s11 3 11 11c-7-3-15-3-22 0z" fill="#121217" />
+      <path d="M16 18v2M24 18v2" stroke="#121217" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Picker({ g }: { g: Game }) {
   const [mem] = useState(loadMemory);
   const all = PEOPLE.every((p) => mem.played.includes(p.id));
@@ -148,6 +222,7 @@ function Picker({ g }: { g: Game }) {
             const played = mem.played.includes(p.id);
             return (
               <button key={p.id} type="button" className="lw-pick-item" onClick={() => start(g, { only: p.id })} autoFocus={i === 0}>
+                <Face id={p.id} />
                 <span className="lw-pick-name">{p.name}</span>
                 <span className="lw-pick-years">{p.years}</span>
                 <span className="lw-pick-line">{p.line}</span>
@@ -214,10 +289,9 @@ function Pause({ g }: { g: Game }) {
     g.root.focus({ preventScroll: true });
   };
   return (
-    <div className="lw-modal" role="dialog" aria-modal="true" aria-label="Paused">
+    <div className="lw-modal" role="dialog" aria-modal="true" aria-label="Paused" onKeyDown={trapTab}>
       <div className="lw-modal-card">
         <h2 className="lw-modal-h">Paused</h2>
-        <Settings g={g} prefs={prefs} />
         <div className="lw-title-actions">
           <button type="button" className="lw-btn lw-btn-primary" onClick={resume} autoFocus>
             Resume
@@ -256,7 +330,8 @@ function Pause({ g }: { g: Game }) {
             Leave
           </Link>
         </div>
-        <p className="lw-controls-help">Esc pauses and hands the keyboard back to the page. Progress saves at each part.</p>
+        <Settings g={g} prefs={prefs} />
+        <p className="lw-controls-help">Esc also resumes. The game saves at the start of each part.</p>
       </div>
     </div>
   );
@@ -287,10 +362,10 @@ function End({ g }: { g: Game }) {
           </ul>
         </div>
         <div className="lw-what">
-          <p className="lw-kicker">What actually happened</p>
+          <p className="lw-kicker">What happened in real life</p>
           <p>
-            I work at a real-time workspace company on tasks, chat, notifications and the live location module. Task lists that stay smooth past a thousand items. And
-            a map that says unknown when it doesn&apos;t know, because a confident wrong line is worse than an honest gap.
+            I work at Wokay, on tasks, chat, notifications and live location. I keep task lists smooth past a thousand items. The map says unknown when it
+            doesn&apos;t know, because I&apos;d rather show a gap than a wrong line that looks sure.
           </p>
           <Link href="/work" className="lw-link">
             See the work page
@@ -298,7 +373,7 @@ function End({ g }: { g: Game }) {
         </div>
         <p className="lw-note">Thanks for playing. Five developers, one question: what do you do?</p>
         <div className="lw-title-actions">
-          <button type="button" className="lw-btn lw-btn-primary" onClick={() => start(g, "new")}>
+          <button type="button" className="lw-btn lw-btn-primary" onClick={() => start(g, "new")} autoFocus>
             Play again
           </button>
           <button type="button" className="lw-btn lw-btn-ghost" onClick={() => g.ui.set({ screen: "pick" })}>

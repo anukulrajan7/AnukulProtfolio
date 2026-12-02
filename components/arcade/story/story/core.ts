@@ -361,7 +361,15 @@ export class Game {
   explore(done: () => boolean, goal?: Goal | (() => Goal | null)): Promise<void> {
     this.mode = "free";
     this.goal = goal ?? null;
+    // Any chapter can be someone's first, so the controls hint belongs to the first walk of a run.
+    const teach = !this.taught && !this.prefs.storyOnly && !this.ui.get().hint;
+    this.taught = true;
+    const hint = window.matchMedia("(pointer: coarse)").matches
+      ? "Tap where you want to walk. Tap the shiny things to use them."
+      : "Move with A / D or the arrow keys. Press E at the shiny things.";
+    if (teach) this.setHint(hint);
     return this.until(() => !this.busy && done()).then(() => {
+      if (teach && this.ui.get().hint === hint) this.setHint(null);
       this.mode = "cut";
       this.goal = null;
       this.walkTarget = null;
@@ -369,6 +377,9 @@ export class Game {
       this.ui.set({ prompt: null });
     });
   }
+
+  /** True once this run has shown the controls hint. */
+  taught = false;
 
   on(id: string, fn: () => Promise<void>) {
     this.handlers.set(id, fn);
@@ -757,7 +768,7 @@ export class Game {
     if (ui.stamp) {
       const order = SEGS.map((s) => s.id);
       if (a.dx) this.selectSeg(order[(order.indexOf(ui.stamp.selected) + a.dx + order.length) % order.length]);
-      if (a.num) this.stamp((["draw", "keep", "unknown"] as Stamp[])[a.num - 1]);
+      if (a.num >= 1 && a.num <= 3) this.stamp((["draw", "keep", "unknown"] as Stamp[])[a.num - 1]);
       if (a.interact) this.finishStamps();
     }
     if (ui.slot) {

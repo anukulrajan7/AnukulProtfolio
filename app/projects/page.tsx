@@ -24,7 +24,7 @@ export default function ProjectsPage() {
           <SectionHeading as="h1" size="lg" name="Things I've built" />
         </div>
         <p className="mt-4 md:mt-3 text-muted max-w-[44ch] md:col-span-5 text-[1.05rem]">
-          Only things that work end to end. Private repos are described, not linked. Day-job work is on the{" "}
+          Everything here works from start to finish. I describe private repos without linking them. My day-job work is on the{" "}
           <Link href="/work" className="text-accent-text font-medium underline decoration-2 underline-offset-4 hover:text-fg transition-colors">
             work page
           </Link>
@@ -72,8 +72,11 @@ export default function ProjectsPage() {
               <p className="mt-2 text-[1rem] leading-relaxed text-fg">{p.what}</p>
 
               {p.details.length > 0 ? (
-                <>
-                  <h3 className="mt-7 font-bold text-[1.05rem]">The hard part</h3>
+                <details className="group mt-5">
+                  <summary className="flex min-h-11 w-fit cursor-pointer items-center font-bold text-[1.05rem] underline decoration-2 underline-offset-4 hover:text-accent">
+                    How it&apos;s built
+                    <span aria-hidden className="ml-2 group-open:rotate-45">+</span>
+                  </summary>
                   <ul className="mt-2 space-y-2.5 list-disc pl-5 marker:text-accent">
                     {p.details.map((d) => (
                       <li key={d} className="text-[15.5px] leading-relaxed">
@@ -81,7 +84,7 @@ export default function ProjectsPage() {
                       </li>
                     ))}
                   </ul>
-                </>
+                </details>
               ) : undefined}
 
               <h3 className="mt-7 font-bold text-[1.05rem]">Stack</h3>
