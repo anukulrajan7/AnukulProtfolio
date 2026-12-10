@@ -60,7 +60,6 @@ function Rail({ seg, sideLane, children }: { seg: string; sideLane?: boolean; ch
 
 function RoleItem({ ev, seg }: { ev: Extract<TimelineEvent, { kind: "role" }>; seg: string }) {
   const r: RoleEntry = ev.role;
-  const n = ["One", "Two", "Three", "Four"][["imeet", "echo", "socialx", "wokay"].indexOf(r.id)] ?? "";
   return (
     <li id={r.id} className="wt-item scroll-mt-24" data-item data-reached="false" style={{ "--seg": seg } as CSSProperties}>
       <div className="wt-date">{ev.date}</div>
@@ -68,14 +67,11 @@ function RoleItem({ ev, seg }: { ev: Extract<TimelineEvent, { kind: "role" }>; s
         <span className="wt-dot" data-dot data-reached="false" style={{ "--dot-top": "6px" } as CSSProperties} />
       </Rail>
       <div className="wt-body wt-reveal">
-        <p className="label text-fg">
-          <span className="md:hidden font-bold">{ev.date} · </span>
-          Chapter {n}
-        </p>
-        <h2 className="display-md text-[1.9rem] md:text-[2.4rem] mt-1 leading-[1.05]">
+        <p className="label text-fg font-bold md:hidden">{ev.date}</p>
+        <h2 className="display-md text-[1.9rem] md:text-[2.4rem] mt-1 md:mt-0 leading-[1.05]">
           <Company role={r} />
           <span className="block text-muted text-[1.1rem] md:text-[1.25rem] font-sans font-medium tracking-normal mt-1">
-            {r.title} · {r.span}
+            {r.title}, {r.span}
           </span>
         </h2>
         <p className="display-md text-[1.3rem] md:text-[1.6rem] mt-4 max-w-[26ch]">{r.extra.chapter}</p>
@@ -133,7 +129,7 @@ function LaneStart({ ev, seg }: { ev: Extract<TimelineEvent, { kind: "lane-start
     <li className="wt-item" data-item data-reached="false">
       <div className="wt-date wt-date-muted">{ev.date}</div>
       <Rail seg={seg} sideLane={false}>
-        <svg className="wt-branch" viewBox="0 0 28 44" preserveAspectRatio="none" fill="none">
+        <svg aria-hidden className="wt-branch" viewBox="0 0 28 44" preserveAspectRatio="none" fill="none">
           <path d="M0 0 C 0 24, 28 16, 28 44" stroke="var(--c-muted)" strokeWidth="2" strokeDasharray="4 4" opacity="0.7" />
         </svg>
         <span className="wt-side-lane" style={{ top: 44 }} />

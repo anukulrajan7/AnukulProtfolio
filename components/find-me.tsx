@@ -31,7 +31,7 @@ const places = [
   {
     label: "Email",
     handle: site.email,
-    note: "The fastest way to reach me. I read every one.",
+    note: "The fastest way to reach me.",
     href: `mailto:${site.email}`,
     Icon: Mail,
     band: "bg-p3",
@@ -50,7 +50,7 @@ const places = [
 export function FindMe({ className = "" }: { className?: string }) {
   return (
     <section id="find-me" className={className}>
-      <SectionHeading name="Find me" aside="Open to opportunities" />
+      <SectionHeading name="Find me" aside="Open to new roles" />
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {places.map(({ label, handle, note, href, Icon, band }) => {
           const external = href.startsWith("http");

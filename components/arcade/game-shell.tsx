@@ -551,9 +551,9 @@ export function GameShell({ create, label, legend, touch, swipeHint, extras = {}
             type="button"
             onClick={() => (hud.state === "playing" ? press("pause") : onQuit?.())}
             className="inline-flex h-9 items-center gap-1 rounded-xl px-2 text-[14px] font-bold text-fg hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
-            aria-label={hud.state === "playing" ? "Open menu" : "Back to levels"}
+            aria-label={hud.state === "playing" ? "Open menu" : level ? "Back to levels" : "Back to the arcade"}
           >
-            <span aria-hidden="true">‹</span> {hud.state === "playing" ? "Menu" : "Levels"}
+            <span aria-hidden="true">‹</span> {hud.state === "playing" ? "Menu" : level ? "Levels" : "Back"}
           </button>
           <p className="min-w-0 truncate text-center text-[14px] font-bold text-fg">
             {gameName ?? label}

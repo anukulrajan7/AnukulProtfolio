@@ -1,3 +1,4 @@
+/* Hallmark · checked: 2026-12-10 · genre: playful · surface: absolute · posture: committed · built: the project · redesign: polish · v2.0.0 */
 /* Project-tile visuals: animations run only on hover or when the tile is in view. */
 .viz-run {
   animation-play-state: paused;
@@ -72,10 +73,10 @@
 @keyframes viz-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 91, 56, 0.9);
+    box-shadow: 0 0 0 0 var(--route-glow);
   }
   60% {
-    box-shadow: 0 0 0 1.2cqw rgba(255, 91, 56, 0);
+    box-shadow: 0 0 0 1.2cqw var(--route-glow-none);
   }
 }
 

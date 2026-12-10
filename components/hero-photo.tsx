@@ -16,7 +16,7 @@ export function HeroPhoto({ className = "" }: { className?: string }) {
         className="absolute inset-0 translate-x-4 translate-y-4 rounded-[14px] bg-accent"
         style={{ transform: "translate(16px, 16px) rotate(2deg)" }}
       />
-      <figure className="photo-settle relative bg-card border-2 border-fg rounded-[14px] p-3 pb-10 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)]">
+      <figure className="photo-settle relative bg-card border-2 border-fg rounded-[14px] p-3 pb-10 shadow-[0_18px_40px_-20px_var(--shadow-photo)]">
         <span aria-hidden className="tape" />
         <div className="relative aspect-square overflow-hidden rounded-[6px] bg-surface">
           <Image

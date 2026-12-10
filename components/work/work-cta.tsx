@@ -10,7 +10,7 @@ export function WorkCta({ className = "" }: { className?: string }) {
           Hiring for live apps, mobile, or something tricky?
         </h2>
         <p className="mt-4 text-[1.05rem] max-w-[50ch]">
-          The résumé has the dates and the tools I used in each role. For anything else, send me an email. I read every one.
+          The résumé has the dates and the tools I used in each role. For anything else, send me an email.
         </p>
       </div>
       <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-3 md:items-end">

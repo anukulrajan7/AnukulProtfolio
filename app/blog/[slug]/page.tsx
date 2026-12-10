@@ -99,7 +99,7 @@ export default async function BlogPostPage({ params }: Props) {
         <nav className="mt-16 pt-6 border-t-2 border-fg grid gap-4 sm:grid-cols-2 max-w-[68ch]" aria-label="Adjacent posts">
           {prev ? (
             <Link href={`/blog/${prev.slug}`} className="group">
-              <span className="label">← Earlier</span>
+              <span className="label">Earlier post</span>
               <span className="block mt-1 display-md text-[1.15rem] group-hover:text-accent transition-colors">
                 {prev.metadata.title}
               </span>
@@ -109,7 +109,7 @@ export default async function BlogPostPage({ params }: Props) {
           )}
           {next ? (
             <Link href={`/blog/${next.slug}`} className="group sm:text-right">
-              <span className="label">Later →</span>
+              <span className="label">Later post</span>
               <span className="block mt-1 display-md text-[1.15rem] group-hover:text-accent transition-colors">
                 {next.metadata.title}
               </span>

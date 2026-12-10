@@ -17,9 +17,6 @@ export function Footer() {
             <h2 className="display text-[2.4rem] md:text-[4rem] max-w-[16ch]">
               Want to work together? Email me.
             </h2>
-            <p className="mt-5 text-[1.05rem] max-w-[46ch] text-[#C9CCFF] dark:text-[#2a2d55]">
-              I read every email.
-            </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a href={`mailto:${site.email}`} className="btn btn-sun">
                 Email me
@@ -43,7 +40,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-[#C9CCFF]/40 dark:border-[#2a2d55]/50 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[15px]">
+        <div className="mt-14 pt-6 border-t border-on-accent-soft/40 dark:border-on-accent-soft-dark/50 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[15px]">
           <HandNote size="sm" className="text-[1.25rem]">
             made in Hyderabad, mostly after 9pm
           </HandNote>

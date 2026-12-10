@@ -28,6 +28,7 @@ export interface Palette {
   mint: string;
   lilac: string;
   sky: string;
+  orange: string;
   onAccent: string;
   ink: string;
   paper: string;
@@ -54,6 +55,7 @@ export function readPalette(): Palette {
     mint: v("--p-4", "#3ddc97"),
     lilac: v("--p-5", "#c3b5ff"),
     sky: v("--p-6", "#8ed1fc"),
+    orange: v("--c-orange", "#ff9a3c"),
     onAccent: v("--c-on-accent", "#ffffff"),
     ink: v("--ink", "#121217"),
     paper: v("--paper", "#ffffff"),

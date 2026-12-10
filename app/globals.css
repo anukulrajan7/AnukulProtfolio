@@ -1,3 +1,15 @@
+/* Hallmark · checked: 2026-12-10 · genre: playful (inferred: a personal site with games, cobalt and sun on white) · surface: absolute · posture: committed
+ * floor: see sweep · fixed: 4, 9, 10, 26a, 30a, 33, 34, 40, 48, 54, 63, F3, F16, 24b · copy: humanizer pass, facts kept
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 7b · 40 and 41 pass on the white ground · the white page is the brand paper that the cobalt and sun print onto */
+/* Hallmark · waive 23 · the arcade tiles are colour-block game covers · each game cover on the arcade page owns one brand colour */
+/* Hallmark · waive 39b · the arcade card is a whole cover button · on the arcade page each game cover is one big tap target, not a text control */
+/* Hallmark · waive 49b · history rows are sentences, not labels · the projects history list reads as dated sentences that are meant to wrap */
+/* Hallmark · waive 82 · the repeated marks are dotted grid paper behind the drawings · the game covers and project tiles sit on a dot grid, not a count of anything */
+/* Hallmark · waive 75 · the small text sits inside drawn mockups · the browser bar and app mockups on the project tiles draw tiny UI text on purpose */
+/* Hallmark · dropped /arcade, #arcade · the owner asked for the games section off the home page; the nav still links to Arcade */
+/* Hallmark · dropped the home stats strip (1,500 and 2 days) · real portfolios put numbers on the project; both figures stay on /projects */
+/* Hallmark · reworded "I build software that keeps working when the network doesn't." to "Product engineer in Hyderabad." · 38iii names the highlighted phrase, and a slogan head reads as generated */
 @import "tailwindcss";
 @import "../components/visuals/visuals.css";
 
@@ -57,34 +69,73 @@
   --sh-keyword: #c7390f;
   --sh-comment: #7a7a84;
 
+  /* dark palette primitives (the .dark block points at these) */
+  --dark-c-bg: #0e0f1a;
+  --dark-c-surface: #161828;
+  --dark-c-card: #1b1e31;
+  --dark-c-fg: #f4f3ee;
+  --dark-c-muted: #a3a5b8;
+  --dark-c-border: #2e3150;
+  --dark-c-accent: #7c87ff;
+  --dark-c-accent-text: #7c87ff;
+  --dark-c-on-accent: #0e0f1a;
+  --dark-c-sun: #ffc83d;
+  --dark-c-route: #ff7a5c;
+  --dark-c-route-text: #ff7a5c;
+  --dark-sh-class: #7c87ff;
+  --dark-sh-identifier: #f4f3ee;
+  --dark-sh-sign: #a3a5b8;
+  --dark-sh-property: #ffb28f;
+  --dark-sh-entity: #7c87ff;
+  --dark-sh-jsxliterals: #c3b5ff;
+  --dark-sh-string: #ffb28f;
+  --dark-sh-keyword: #ff7a5c;
+  --dark-sh-comment: #7d7f93;
+
+  /* fixed colours for the drawn product mockups: same in both modes */
+  --mock-cream: #f2f1ec;
+  --mock-peach: #ffd9cf;
+  --c-orange: #ff9a3c; /* Stacker's L piece; reads on light and dark boards */
+  --mock-blush: #fff3ef;
+  --mock-sky: #eaf6ff;
+  --mock-night: #2a2d45;
+  --on-accent-soft: #c9ccff;
+  --on-accent-soft-dark: #2a2d55;
+  --shadow-ink: rgb(18 18 23 / 0.18);
+  --shadow-soft: rgb(0 0 0 / 0.15);
+  --shadow-photo: rgb(0 0 0 / 0.35);
+  --route-glow: rgb(255 91 56 / 0.9);
+  --route-glow-soft: rgb(255 91 56 / 0.6);
+  --route-glow-none: rgb(255 91 56 / 0);
+  --print-muted: #555555;
+
   color-scheme: light;
 }
 
 /* === Tokens: dark === */
 .dark {
-  --c-bg: #0e0f1a;
-  --c-surface: #161828;
-  --c-card: #1b1e31;
-  --c-fg: #f4f3ee;
-  --c-muted: #a3a5b8;
-  --c-border: #2e3150;
-  --c-accent: #7c87ff;
-  --c-accent-text: #7c87ff;
-  --c-on-accent: #0e0f1a;
-  --c-sun: #ffc83d;
-  --c-route: #ff7a5c;
-  --c-route-text: #ff7a5c;
+  --c-bg: var(--dark-c-bg);
+  --c-surface: var(--dark-c-surface);
+  --c-card: var(--dark-c-card);
+  --c-fg: var(--dark-c-fg);
+  --c-muted: var(--dark-c-muted);
+  --c-border: var(--dark-c-border);
+  --c-accent: var(--dark-c-accent);
+  --c-accent-text: var(--dark-c-accent-text);
+  --c-on-accent: var(--dark-c-on-accent);
+  --c-sun: var(--dark-c-sun);
+  --c-route: var(--dark-c-route);
+  --c-route-text: var(--dark-c-route-text);
 
-  --sh-class: #7c87ff;
-  --sh-identifier: #f4f3ee;
-  --sh-sign: #a3a5b8;
-  --sh-property: #ffb28f;
-  --sh-entity: #7c87ff;
-  --sh-jsxliterals: #c3b5ff;
-  --sh-string: #ffb28f;
-  --sh-keyword: #ff7a5c;
-  --sh-comment: #7d7f93;
-
+  --sh-class: var(--dark-sh-class);
+  --sh-identifier: var(--dark-sh-identifier);
+  --sh-sign: var(--dark-sh-sign);
+  --sh-property: var(--dark-sh-property);
+  --sh-entity: var(--dark-sh-entity);
+  --sh-jsxliterals: var(--dark-sh-jsxliterals);
+  --sh-string: var(--dark-sh-string);
+  --sh-keyword: var(--dark-sh-keyword);
+  --sh-comment: var(--dark-sh-comment);
   color-scheme: dark;
 }
 
@@ -111,6 +162,9 @@
   --color-p5: var(--p-5);
   --color-p6: var(--p-6);
   --color-p7: var(--p-7);
+  --color-mock-cream: var(--mock-cream);
+  --color-on-accent-soft: var(--on-accent-soft);
+  --color-on-accent-soft-dark: var(--on-accent-soft-dark);
 
   --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), "Satoshi", ui-sans-serif, system-ui, sans-serif;
@@ -125,6 +179,8 @@
 /* === Base === */
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-color: var(--c-muted) var(--c-bg);
 }
 
 body {
@@ -136,6 +192,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  caret-color: var(--c-accent);
 }
 
 ::selection {
@@ -146,6 +204,9 @@ body {
 :focus-visible {
   outline: 3px solid var(--c-accent);
   outline-offset: 3px;
+}
+.bg-accent :focus-visible {
+  outline-color: var(--c-sun);
 }
 
 a {
@@ -160,6 +221,9 @@ a {
   letter-spacing: -0.03em;
   line-height: 0.98;
   font-variation-settings: "opsz" 96;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .display-md {
@@ -167,6 +231,7 @@ a {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 .label {
@@ -293,7 +358,7 @@ a {
   transform: translateX(-50%) rotate(-4deg);
   background: var(--c-sun);
   opacity: 0.92;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 1px 2px var(--shadow-soft);
 }
 .tape::before,
 .tape::after {
@@ -340,12 +405,6 @@ a {
   border: 2px solid var(--c-fg);
   color: var(--c-fg);
   background: var(--c-card);
-}
-.pill-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--c-route);
 }
 .pill-live {
   background: var(--c-card);
@@ -440,6 +499,7 @@ a {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  text-wrap: balance;
   margin-top: 2.2em;
   margin-bottom: 0.6em;
   color: var(--c-fg);
@@ -530,7 +590,7 @@ a {
   position: absolute;
   top: 0;
   right: 0;
-  padding: 5px 10px;
+  padding: 4px 8px;
   font-size: 0.7rem;
   font-family: var(--font-sans);
   font-weight: 700;
@@ -656,8 +716,8 @@ html.theme-ready .prose pre {
 @media print {
   html,
   body {
-    background: #fff !important;
-    color: #000 !important;
+    background: var(--paper) !important;
+    color: var(--ink) !important;
     font-size: 12px;
   }
   header:not(.cv header),
@@ -673,7 +733,7 @@ html.theme-ready .prose pre {
     border: 0;
     max-width: none;
     padding: 0;
-    background: #fff;
+    background: var(--paper);
     box-shadow: none;
     zoom: 0.86; /* keeps the CV on one A4 page */
   }
@@ -690,7 +750,7 @@ html.theme-ready .prose pre {
   }
   .label,
   .text-muted {
-    color: #555 !important;
+    color: var(--print-muted) !important;
   }
 }
 

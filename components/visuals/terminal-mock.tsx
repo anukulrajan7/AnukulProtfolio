@@ -7,7 +7,7 @@ const lines = [
 
 export function TerminalMock({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden className={`absolute inset-0 p-[5cqw] font-mono ${className}`} style={{ color: "#FFFFFF", fontSize: "2.6cqw", lineHeight: 1.75 }}>
+    <div aria-hidden className={`absolute inset-0 p-[5cqw] font-mono ${className}`} style={{ color: "var(--paper)", fontSize: "2.6cqw", lineHeight: 1.75 }}>
       <div className="flex gap-[1.2cqw] mb-[3cqw]">
         <span className="rounded-full" style={{ width: "2cqw", height: "2cqw", background: "var(--p-3)" }} />
         <span className="rounded-full" style={{ width: "2cqw", height: "2cqw", background: "var(--p-2)" }} />
@@ -23,14 +23,14 @@ export function TerminalMock({ className = "" }: { className?: string }) {
           style={{
             animation: "viz-type 5s steps(1, end) infinite",
             animationDelay: `${0.4 + i * 0.7}s`,
-            color: l.ok ? "var(--p-4)" : "#FFFFFF",
+            color: l.ok ? "var(--p-4)" : "var(--paper)",
             opacity: 0.92,
           }}
         >
           {l.text}
         </div>
       ))}
-      <div className="mt-[2cqw] opacity-50">memory · hooks · guards · review loop</div>
+      <div className="mt-[2cqw] opacity-50">memory, hooks, guards, review loop</div>
     </div>
   );
 }

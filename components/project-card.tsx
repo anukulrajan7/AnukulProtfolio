@@ -5,10 +5,7 @@ import { ProjectVisual } from "./project-visual";
 export function StatusPill({ status }: { status: Project["status"] }) {
   if (status === "live") {
     return (
-      <span className="pill pill-live">
-        <span className="pill-dot" aria-hidden />
-        Live
-      </span>
+<span className="pill pill-live">Live</span>
     );
   }
   if (status === "active") {
@@ -39,7 +36,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           </div>
           <p className="mt-2 text-[1.05rem] text-fg max-w-[52ch]">{project.oneLine}</p>
           {featured ? <p className="mt-3 text-[15.5px] text-muted max-w-[40ch] hidden md:block">{project.what}</p> : undefined}
-          <p className="mt-3 text-[15px] text-muted">{project.stack.slice(0, 4).join(" · ")}</p>
+          <p className="mt-3 text-[15px] text-muted">{project.stack.slice(0, 4).join(", ")}</p>
         </div>
       </Link>
     </li>
