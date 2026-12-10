@@ -22,6 +22,17 @@ const HEIGHT = BOARD_H + BOARD_Y * 2;
 const SIDE_X = 22;
 const SIDE_W = 104;
 const RIGHT_X = BOARD_X + BOARD_W + 24;
+/* Compact (portrait phones, classic mode): the board shifts to the left edge
+   and the side panel becomes one slim strip, so the board gets most of the width. */
+const COMPACT_SHIFT = BOARD_X - 8;
+const COMPACT_SIDE_W = 76;
+const COMPACT_W = RIGHT_X - COMPACT_SHIFT + COMPACT_SIDE_W + 8;
+
+/** Portrait phone running the classic (endless) game: Learn levels keep the wide layout for their concept column. */
+function wantsCompact(opts: GameOptions): boolean {
+  if (typeof window === "undefined" || opts.mode !== "free" || opts.script) return false;
+  return window.matchMedia("(max-width: 640px) and (orientation: portrait)").matches;
+}
 /** S2 unwind cascade and S5 hoist float, in seconds. */
 const UNWIND_STEP = 0.09;
 const HOIST_FLOAT = 2;
@@ -174,7 +185,7 @@ function tileColor(kind: Kind, p: Palette): string {
     case 5:
       return p.sky; // J
     default:
-      return p.paper; // L
+      return p.orange; // L
   }
 }
 
@@ -184,7 +195,8 @@ function gravitySeconds(level: number): number {
 }
 
 class StackerGame extends BaseGame {
-  readonly width = WIDTH;
+  readonly width: number;
+  private readonly compact: boolean;
   readonly height = HEIGHT;
   readonly keymap = {
     ArrowLeft: "left",
@@ -264,6 +276,8 @@ class StackerGame extends BaseGame {
 
   constructor(opts: GameOptions) {
     super("stacker", opts);
+    this.compact = wantsCompact(opts);
+    this.width = this.compact ? COMPACT_W : WIDTH;
     this.reset();
   }
 
@@ -2071,6 +2085,17 @@ class StackerGame extends BaseGame {
   protected draw(ctx: CanvasRenderingContext2D, p: Palette): void {
     ctx.fillStyle = p.bg;
     ctx.fillRect(-20, -20, WIDTH + 40, HEIGHT + 40);
+    if (this.compact) {
+      ctx.save();
+      ctx.translate(-COMPACT_SHIFT, 0);
+      this.drawScene(ctx, p);
+      ctx.restore();
+      return;
+    }
+    this.drawScene(ctx, p);
+  }
+
+  private drawScene(ctx: CanvasRenderingContext2D, p: Palette): void {
 
     // Board card
     const squash = this.landed > 0 ? this.landed * 1.5 : 0;
@@ -2170,7 +2195,9 @@ class StackerGame extends BaseGame {
     const leftX = 22;
     const leftW = 104;
     if (this.lsc) this.drawLearnSide(ctx, p);
-    else {
+    else if (this.compact) {
+      // Score and best live in the HUD row under the board; hold sits in the right strip.
+    } else {
     text(ctx, p, "Hold", leftX, BOARD_Y + 8, 13, p.muted, "left", 700);
     card(ctx, p, leftX, BOARD_Y + 20, leftW, 72, 10, p.surface);
     this.drawMini(ctx, p, this.holdKind, leftX + leftW / 2, BOARD_Y + 56, !this.canHold);
@@ -2197,16 +2224,31 @@ class StackerGame extends BaseGame {
     });
     }
 
-    // Right column: Next
+    // Right column: Next (in compact mode a slim strip that also carries Hold and Lines)
     const rightX = RIGHT_X;
+    const rw = this.compact ? COMPACT_SIDE_W : leftW;
     text(ctx, p, "Next", rightX, BOARD_Y + 8, 13, p.muted, "left", 700);
-    card(ctx, p, rightX, BOARD_Y + 20, leftW, 204, 10, p.surface);
+    card(ctx, p, rightX, BOARD_Y + 20, rw, 204, 10, p.surface);
     this.queue.slice(0, 3).forEach((k, i) => {
-      this.drawMini(ctx, p, k, rightX + leftW / 2, BOARD_Y + 56 + i * 66, i > 0);
+      this.drawMini(ctx, p, k, rightX + rw / 2, BOARD_Y + 56 + i * 66, i > 0);
       const lab = this.roleFor(this.pidSeq + 1 + i) ?? this.label(NAMES[k]);
-      if (lab) text(ctx, p, lab, rightX + leftW / 2, BOARD_Y + 56 + i * 66 + 26, 10, i > 0 ? p.muted : p.fg, "center", 700, "mono");
+      if (lab) text(ctx, p, lab, rightX + rw / 2, BOARD_Y + 56 + i * 66 + 26, 10, i > 0 ? p.muted : p.fg, "center", 700, "mono");
     });
     if (this.lsc?.hoist) this.drawHoistFloat(ctx, p);
+
+    if (this.compact) {
+      const holdY = BOARD_Y + 244;
+      text(ctx, p, "Hold", rightX, holdY, 13, p.muted, "left", 700);
+      card(ctx, p, rightX, holdY + 12, rw, 72, 10, p.surface);
+      this.drawMini(ctx, p, this.holdKind, rightX + rw / 2, holdY + 48, !this.canHold);
+      if (this.holdKind === null) text(ctx, p, "Hold", rightX + rw / 2, holdY + 48, 12, p.border, "center", 700);
+      const statY = holdY + 112;
+      ([["Lines", String(this.lines)], ["Level", String(this.level)]] as const).forEach(([k, v], i) => {
+        text(ctx, p, k, rightX, statY + i * 52, 13, p.muted, "left", 700);
+        text(ctx, p, v, rightX, statY + i * 52 + 22, 22, this.glow > 0 && k === "Lines" ? p.accent : p.fg, "left", 800, "display");
+      });
+      return;
+    }
 
     const speedY = BOARD_Y + 250;
     text(ctx, p, "Speed", rightX, speedY, 13, p.muted, "left", 700);

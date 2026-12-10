@@ -1,7 +1,8 @@
 "use client";
 
-// Full-screen play mode for one game: title screen -> level select (Learn |
-// Arcade tabs) -> play. Pause / results menus live inside GameShell so every
+// Full-screen play mode for one game. "classic" (the default from the hub)
+// drops straight into the endless game; "learn" opens the level select
+// (Learn | Arcade tabs). Pause / results menus live inside GameShell so every
 // game shares one UI kit. Escape always goes one step back.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -39,18 +40,19 @@ type Pick = { kind: "level"; track: Track; n: number } | { kind: "endless" };
 interface PlayScreenProps {
   game: MiniGameId;
   onClose: () => void;
-  /** Skip the title card (e.g. "Continue" from the hub). */
-  start?: Screen;
+  /** "classic" starts the endless game at once; "learn" opens the level list. */
+  entry?: "classic" | "learn";
 }
 
 const GAMES = { stacker: Stacker, pingback: Pingback, route: Route } as const;
 
-export function PlayScreen({ game, onClose, start = "title" }: PlayScreenProps) {
+export function PlayScreen({ game, onClose, entry = "classic" }: PlayScreenProps) {
   const meta = GAME_META[game];
   const Game = GAMES[game];
-  const [screen, setScreen] = useState<Screen>(start);
+  const classic = entry === "classic";
+  const [screen, setScreen] = useState<Screen>(classic ? "play" : "levels");
   const [track, setTrack] = useState<Track>("learn");
-  const [pick, setPick] = useState<Pick>({ kind: "level", track: "learn", n: 1 });
+  const [pick, setPick] = useState<Pick>(classic ? { kind: "endless" } : { kind: "level", track: "learn", n: 1 });
   const [run, setRun] = useState(0);
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   const [best, setBest] = useState(0);
@@ -157,7 +159,7 @@ export function PlayScreen({ game, onClose, start = "title" }: PlayScreenProps) 
           progress={progress}
           best={best}
           onPick={play}
-          onBack={() => setScreen("title")}
+          onBack={classic ? () => setScreen("title") : onClose}
           onClose={onClose}
         />
       ) : (
@@ -173,7 +175,7 @@ export function PlayScreen({ game, onClose, start = "title" }: PlayScreenProps) 
               onResult={onResult}
             />
           ) : (
-            <Game key={`endless-${run}`} mode="free" immersive gameName={meta.name} onQuit={goLevels} />
+            <Game key={`endless-${run}`} mode="free" immersive gameName={meta.name} onQuit={classic ? onClose : goLevels} />
           )}
         </div>
       )}

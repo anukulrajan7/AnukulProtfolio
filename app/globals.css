@@ -95,6 +95,7 @@
   /* fixed colours for the drawn product mockups: same in both modes */
   --mock-cream: #f2f1ec;
   --mock-peach: #ffd9cf;
+  --c-orange: #ff9a3c; /* Stacker's L piece; reads on light and dark boards */
   --mock-blush: #fff3ef;
   --mock-sky: #eaf6ff;
   --mock-night: #2a2d45;

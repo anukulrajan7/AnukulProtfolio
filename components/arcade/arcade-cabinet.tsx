@@ -1,8 +1,8 @@
 "use client";
 
-// Arcade hub: a console-style launcher. Three big covers, arrow-key focus
-// navigation, best score and star progress per game. Picking a cover opens
-// the full-screen play screen (title -> levels -> play).
+// Arcade hub: three big covers with arrow-key focus navigation. Picking a
+// cover starts the classic game at once; "Learn mode" under each cover opens
+// the level list, where each level bends a rule to teach one idea.
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -28,7 +28,7 @@ const PlayScreen = dynamic(() => import("./games/play-screen").then((m) => m.Pla
 });
 
 export function ArcadeCabinet({ className = "" }: { className?: string }) {
-  const [open, setOpen] = useState<MiniGameId | null>(null);
+  const [open, setOpen] = useState<{ id: MiniGameId; entry: "classic" | "learn" } | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [highs, setHighs] = useState<Record<MiniGameId, number>>({ stacker: 0, pingback: 0, route: 0 });
   const [focused, setFocused] = useState(0);
@@ -59,11 +59,11 @@ export function ArcadeCabinet({ className = "" }: { className?: string }) {
     });
   }, [refresh]);
 
-  const launch = (id: MiniGameId) => {
+  const launch = (id: MiniGameId, entry: "classic" | "learn" = "classic") => {
     getAudio().ensure();
     getAudio().play("ui-select");
     returnFocus.current = id;
-    setOpen(id);
+    setOpen({ id, entry });
   };
 
   const onKeys = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -86,15 +86,9 @@ export function ArcadeCabinet({ className = "" }: { className?: string }) {
       <div ref={listRef} role="list" aria-label="Games" onKeyDown={onKeys} className="grid gap-6 md:grid-cols-3 md:gap-7">
         {GAME_IDS.map((id, i) => {
           const meta = GAME_META[id];
-          const earned = progress ? starsEarned(progress, id, "learn") + starsEarned(progress, id, "arcade") : 0;
-          const possible = starsPossible(id, "learn") + starsPossible(id, "arcade");
           const learnDone = progress ? levelsCleared(progress, id, "learn") : 0;
           const learnTotal = LEARN[id].length;
-          const cleared = progress ? levelsCleared(progress, id, "arcade") : 0;
-          const total = LEVELS[id].length;
-          const next = progress ? nextLevel(progress, id, "learn") : 1;
-          const allClear = learnDone === learnTotal;
-          const status = !progress ? "" : learnDone === 0 && cleared === 0 ? "New" : allClear ? "Learn track clear" : `Learn: level ${next} next`;
+          const best = highs[id];
           return (
             <div key={id} role="listitem" className="min-w-0">
               <button
@@ -103,65 +97,44 @@ export function ArcadeCabinet({ className = "" }: { className?: string }) {
                 tabIndex={i === focused ? 0 : -1}
                 onFocus={() => setFocused(i)}
                 onClick={() => launch(id)}
-                aria-label={`${meta.name}. ${meta.tagline}. ${status}`}
+                aria-label={`Play ${meta.name}. ${meta.tagline}.${best > 0 ? ` Your best is ${best.toLocaleString()}.` : ""}`}
                 className="arcade-card group block w-full text-left outline-none"
               >
                 <div className="arcade-cover relative aspect-[16/10] overflow-hidden rounded-[16px] border-2 border-fg bg-card group-focus-visible:outline-4 group-focus-visible:outline-offset-4 group-focus-visible:outline-accent">
                   <Cover game={id} />
-                  <span className="absolute left-3 top-3 rounded-full border-2 border-ink bg-paper px-2.5 py-0.5 text-[12px] font-bold text-ink">
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="absolute bottom-3 left-3 rounded-full border-2 border-ink bg-sun px-4 py-1.5 text-[15px] font-bold text-ink shadow-[3px_3px_0_0_var(--ink)] transition-transform group-hover:-translate-y-0.5">
+                    Play
                   </span>
-                  {status ? (
-                    <span className={`absolute right-3 top-3 rounded-full border-2 border-ink px-2.5 py-0.5 text-[12px] font-bold text-ink ${allClear ? "bg-p4" : cleared === 0 ? "bg-sun" : "bg-paper"}`}>
-                      {status}
+                  {best > 0 ? (
+                    <span className="absolute right-3 top-3 rounded-full border-2 border-ink bg-paper px-2.5 py-0.5 text-[12px] font-bold text-ink tabular-nums">
+                      Best {best.toLocaleString()}
                     </span>
                   ) : null}
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-3 pt-10 text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <span className="text-[15px] font-bold drop-shadow">Play</span>
-                    <span className="text-[13px] font-medium drop-shadow">Enter ↵</span>
-                  </span>
                 </div>
-                <div className="mt-3 flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="display-md text-[26px] leading-tight text-fg">{meta.name}</h3>
-                    <p className="text-[14px] text-muted">
-                      Learn: <span className="font-bold text-fg">{meta.learns.toLowerCase()}</span>
-                    </p>
-                  </div>
-                  <Stars n={Math.min(3, Math.floor((earned / Math.max(1, possible)) * 3 + 0.001))} size={16} className="mt-1 shrink-0" />
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted tabular-nums">
-                  <span>
-                    Best <span className="font-bold text-fg">{highs[id].toLocaleString()}</span>
+                <h3 className="display-md mt-3 text-[26px] leading-tight text-fg">{meta.name}</h3>
+                <p className="text-[15px] text-muted">{meta.tagline}.</p>
+              </button>
+              <button
+                type="button"
+                onClick={() => launch(id, "learn")}
+                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-[14px] font-bold text-accent-text underline decoration-2 underline-offset-4 hover:text-fg"
+              >
+                Learn mode: {meta.learns.toLowerCase()}
+                {learnDone > 0 ? (
+                  <span className="font-medium text-muted tabular-nums">
+                    {learnDone}/{learnTotal}
                   </span>
-                  <span className="flex items-center gap-2">
-                    Learn
-                    <span className="font-bold text-fg">
-                      {learnDone}/{learnTotal}
-                    </span>
-                    <ProgressBar value={learnDone} max={learnTotal} className="w-14" tone={allClear ? "mint" : "accent"} />
-                  </span>
-                  <span>
-                    Arcade{" "}
-                    <span className="font-bold text-fg">
-                      {cleared}/{total}
-                    </span>
-                  </span>
-                  <span>
-                    <span className="font-bold text-fg">{earned}</span>/{possible} ★
-                  </span>
-                </div>
+                ) : null}
               </button>
             </div>
           );
         })}
       </div>
       <p className="mt-5 text-[13px] text-muted">
-        Pick a game to open it full screen. Arrow keys browse, Enter plays, Esc backs out. Keyboard on desktop, touch pads and swipe on phones. Scores
-        and stars stay in this browser.
+        Each game opens full screen and starts right away. Esc or the Menu button takes you back. Scores stay in this browser.
       </p>
 
-      {open ? <PlayScreen game={open} onClose={close} /> : null}
+      {open ? <PlayScreen game={open.id} entry={open.entry} onClose={close} /> : null}
     </div>
   );
 }
