@@ -8,10 +8,9 @@ export function StoryLauncher({ className = "" }: { className?: string }) {
   return (
     <div className={`card overflow-hidden md:grid md:grid-cols-12 ${className}`}>
       <div className="bg-accent text-on-accent p-6 md:p-8 md:col-span-8">
-        <p className="hand text-[1.3rem] text-sun">a small story game</p>
         <h2 className="display text-[2.2rem] md:text-[3.2rem]">The Long Way to OK</h2>
-        <p className="mt-3 max-w-[52ch] text-[#C9CCFF] text-[1.05rem]">
-          Play five developers, before AI and after. Look around, talk to people, and decide what to do when Tab, an AI
+        <p className="mt-3 max-w-[52ch] text-on-accent-soft text-[1.05rem]">
+          A short story game. Play five developers, before AI and after. Look around, talk to people, and decide what to do when Tab, an AI
           helper, offers a shortcut.
         </p>
         <Link href="/arcade/story" className="btn btn-sun mt-6">

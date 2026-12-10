@@ -24,7 +24,7 @@ export default function ProjectsPage() {
           <SectionHeading as="h1" size="lg" name="Things I've built" />
         </div>
         <p className="mt-4 md:mt-3 text-muted max-w-[44ch] md:col-span-5 text-[1.05rem]">
-          Everything here works from start to finish. I describe private repos without linking them. My day-job work is on the{" "}
+          Each of these runs end to end. Private repos are described but not linked. My day-job work is on the{" "}
           <Link href="/work" className="text-accent-text font-medium underline decoration-2 underline-offset-4 hover:text-fg transition-colors">
             work page
           </Link>
@@ -64,7 +64,7 @@ export default function ProjectsPage() {
                 <StatusPill status={p.status} />
               </div>
               <p className="mt-1.5 label">
-                {p.year} · {p.builtFor ? `built for ${p.builtFor}` : p.access === "public" ? "public repo" : "private repo"}
+                {p.year}, {p.builtFor ? `built for ${p.builtFor}` : p.access === "public" ? "public repo" : "private repo"}
               </p>
               <p className="mt-4 text-[1.1rem] text-fg">{p.oneLine}</p>
 

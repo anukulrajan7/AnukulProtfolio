@@ -12,8 +12,7 @@ export const metadata: Metadata = {
 export default function SkylinePage() {
   return (
     <section>
-      <p className="label">Arcade · strategy</p>
-      <h1 className="display-md text-[2.2rem] md:text-[3rem] mt-1">Skyline</h1>
+      <h1 className="display-md text-[2.2rem] md:text-[3rem]">Skyline</h1>
       <p className="mt-3 max-w-[60ch] text-muted">
         Get a job, climb, and learn how the place really decides things. Then build your own company and keep it
         standing when AI arrives. People remember how you treated them.

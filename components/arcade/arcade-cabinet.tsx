@@ -116,7 +116,7 @@ export function ArcadeCabinet({ className = "" }: { className?: string }) {
                       {status}
                     </span>
                   ) : null}
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/35 to-transparent px-4 pb-3 pt-10 text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-3 pt-10 text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span className="text-[15px] font-bold drop-shadow">Play</span>
                     <span className="text-[13px] font-medium drop-shadow">Enter ↵</span>
                   </span>

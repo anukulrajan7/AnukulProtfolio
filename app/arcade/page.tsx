@@ -12,18 +12,26 @@ export const metadata: Metadata = {
 
 export default function ArcadePage() {
   return (
-    <section>
+    <div>
+      <header>
       <SectionHeading as="h1" size="lg" name="Games I made for fun" />
       <p className="mt-4 max-w-[60ch] text-muted text-[1.05rem]">
         A career game, a story about five developers, and three arcade games for procrastinating properly. I wrote them in
         plain TypeScript with no game libraries. Your saves stay in your browser.
       </p>
+      </header>
+
+      <section aria-label="Story games">
 
       <SkylineLauncher className="mt-10" />
       <StoryLauncher className="mt-6" />
+      </section>
 
-      <SectionHeading name="Free play" aside="three games · 8 levels each · endless mode" className="mt-16" />
+      <section aria-label="Free play">
+
+      <SectionHeading name="Free play" aside="Three games, 8 levels each, plus endless mode" className="mt-16" />
       <ArcadeCabinet className="mt-6" />
-    </section>
+      </section>
+    </div>
   );
 }

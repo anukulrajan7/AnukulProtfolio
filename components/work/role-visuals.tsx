@@ -1,4 +1,5 @@
 import type { RoleVisual } from "./work-data";
+import { Heart, Reply } from "lucide-react";
 import { BrowserFrame } from "@/components/visuals/browser-frame";
 
 /*
@@ -8,8 +9,8 @@ import { BrowserFrame } from "@/components/visuals/browser-frame";
  * are disabled under prefers-reduced-motion.
  */
 
-const ink = "#121217";
-const paper = "#FFFFFF";
+const ink = "var(--ink)";
+const paper = "var(--paper)";
 
 export function RoleVisualFor({ visual }: { visual: RoleVisual }) {
   switch (visual) {
@@ -113,7 +114,7 @@ function DashboardMock() {
         className="relative h-full overflow-hidden grid"
         style={{ gridTemplateColumns: "16cqw 1fr", background: paper, border: "0.5cqw solid " + ink, borderRadius: "2.4cqw" }}
       >
-        <div className="p-[2cqw] space-y-[1.8cqw]" style={{ borderRight: "0.3cqw solid " + ink, background: "#F2F1EC" }}>
+        <div className="p-[2cqw] space-y-[1.8cqw]" style={{ borderRight: "0.3cqw solid " + ink, background: "var(--mock-cream)" }}>
           <span className="font-bold block" style={{ fontSize: "2.4cqw" }}>
             echo
           </span>
@@ -210,7 +211,7 @@ function FeedMock() {
               style={{
                 borderBottom: "0.2cqw solid rgba(18,18,23,0.15)",
                 animation: p.fresh ? "viz-slide 4s ease-out infinite" : undefined,
-                background: p.fresh ? "#FFF3EF" : undefined,
+                background: p.fresh ? "var(--mock-blush)" : undefined,
               }}
             >
               <span className="shrink-0 rounded-full flex items-center justify-center font-bold" style={{ width: "5cqw", height: "5cqw", background: p.c, border: "0.3cqw solid " + ink, fontSize: "2.2cqw" }}>
@@ -229,8 +230,8 @@ function FeedMock() {
                   {p.text}
                 </span>
                 <span className="flex gap-[2.4cqw] mt-[0.8cqw] opacity-70" style={{ fontSize: "1.5cqw" }}>
-                  <span>♥ {p.likes}</span>
-                  <span>↩ 2</span>
+                  <span className="inline-flex items-center gap-[0.6cqw]"><Heart aria-hidden className="h-[1em] w-[1em]" /> {p.likes}</span>
+                  <span className="inline-flex items-center gap-[0.6cqw]"><Reply aria-hidden className="h-[1em] w-[1em]" /> 2</span>
                 </span>
               </span>
             </li>

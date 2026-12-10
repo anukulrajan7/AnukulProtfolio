@@ -12,8 +12,7 @@ export const metadata: Metadata = {
 export default function StoryPage() {
   return (
     <section>
-      <p className="label">Arcade · story</p>
-      <h1 className="display-md text-[2.2rem] md:text-[3rem] mt-1">The Long Way to OK</h1>
+      <h1 className="display-md text-[2.2rem] md:text-[3rem]">The Long Way to OK</h1>
       <p className="mt-3 max-w-[60ch] text-muted">
         Play five developers, before AI and after. Walk, notice things, and decide what to do when Tab, an AI helper,
         offers a shortcut. It takes about 20 minutes.

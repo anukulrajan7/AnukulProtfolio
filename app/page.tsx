@@ -3,7 +3,6 @@ import { getBlogPosts } from "@/lib/blog";
 import { projects, roles, selectedProjectIds, site } from "@/lib/site-data";
 import { formatLongDate } from "@/lib/format";
 import { HeroPhoto } from "@/components/hero-photo";
-import { ProofStrip } from "@/components/proof-strip";
 import { ProjectCard } from "@/components/project-card";
 import { WorkList } from "@/components/work-list";
 import { SectionHeading } from "@/components/ui/section-label";
@@ -33,8 +32,7 @@ export default function Home() {
             className="display mt-3 text-[2.75rem] sm:text-[3.4rem] md:text-[clamp(3rem,5.1vw,4.75rem)] max-w-[15ch] rise"
             style={{ "--i": 1 } as React.CSSProperties}
           >
-            I build software that keeps working when the{" "}
-            <span className="highlight">network doesn&apos;t.</span>
+            Product engineer in Hyderabad.
           </h1>
           <p
             className="mt-7 max-w-[46ch] text-[1.15rem] md:text-[1.25rem] leading-[1.5] text-muted rise"
@@ -59,9 +57,8 @@ export default function Home() {
             </a>
           </div>
 
-          <p className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium text-fg rise" style={{ "--i": 4 } as React.CSSProperties}>
-            <span className="pill-dot" aria-hidden />
-            Open to opportunities
+          <p className="mt-5 text-[15px] font-medium text-fg rise" style={{ "--i": 4 } as React.CSSProperties}>
+            Open to new roles.
           </p>
 
           <div className="mt-8 max-w-[44ch] rise" style={{ "--i": 5 } as React.CSSProperties}>
@@ -74,8 +71,6 @@ export default function Home() {
         </div>
       </section>
 
-      <ProofStrip className="mt-6" />
-
       {/* Things I've built */}
       <section id="projects">
         <SectionHeading
@@ -87,7 +82,7 @@ export default function Home() {
           }
         />
         <p className="mt-3 text-muted max-w-[52ch]">
-          These are side projects I run myself. Each one started with a question I couldn&apos;t answer by reading.
+          Side projects I run myself, outside my day job.
         </p>
         <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {selected.map((p, i) => (
@@ -107,16 +102,15 @@ export default function Home() {
             year I&apos;ve done more Go, Rust and Android than I planned for.
           </p>
           <p>
-            I like thinking about what happens when things go wrong, like a phone losing signal, a device that
-            retries forever or an email that must not go out twice. I enjoy having an answer ready before it
-            happens.
+            The part of the job I like most is the failure cases: what the app does when a phone loses signal, when a
+            device keeps retrying, or when an email must not go out twice.
           </p>
           <p>
             At Wokay I own the task and chat modules, and I built the part that decides who gets which notification.
             Now I work on live location tracking in React Native. My evenings go to the projects above.
           </p>
           <p className="text-muted">
-            I read every message.{" "}
+            Email is the best way to reach me:{" "}
             <a href={`mailto:${site.email}`} className="text-accent-text font-medium underline decoration-2 underline-offset-4 hover:text-fg transition-colors">
               {site.email}
             </a>
@@ -135,8 +129,8 @@ export default function Home() {
           }
         />
         <p className="mt-3 text-muted max-w-[52ch]">
-          I went from intern to product engineer in three and a half years. I started with React screens, then built
-          a frontend from zero, then moved to chat, notifications and live location on phones.
+          Intern in April 2023, Product Engineer 2 at Wokay now. Along the way the work moved from React screens to
+          chat, notifications and live location on phones.
         </p>
         <WorkList roles={roles} className="mt-10" />
       </section>
@@ -176,25 +170,6 @@ export default function Home() {
 
       <FindMe />
 
-      {/* Arcade teaser */}
-      <section id="arcade">
-        <SectionHeading name="Games I made for fun" />
-        <div className="mt-8 rounded-[16px] border-2 border-fg bg-sun text-ink p-7 md:p-10 grid md:grid-cols-12 gap-6 items-center">
-          <div className="md:col-span-8">
-            <h3 className="display text-[2rem] md:text-[2.8rem]">Five small games</h3>
-            <p className="mt-4 text-[1.05rem] max-w-[52ch]">
-              There&apos;s a game about building a company, a story about five developers, a block stacker, a space shooter and a snake that thinks it is a
-              GPS trail. I wrote them in plain TypeScript with no game libraries. Scores stay in your browser.
-            </p>
-          </div>
-          <div className="md:col-span-4 flex md:justify-end">
-            <Link href="/arcade" className="btn btn-ghost !border-ink !text-ink hover:!bg-ink hover:!text-paper">
-              Play
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

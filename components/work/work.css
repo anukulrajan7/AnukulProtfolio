@@ -1,3 +1,4 @@
+/* Hallmark · checked: 2026-12-10 · genre: playful · surface: absolute · posture: committed · built: the project · redesign: polish · v2.0.0 */
 /* Work pages: the time flow, growth strip, home teaser.
    Role tile illustrations reuse .viz-run and the viz-* keyframes from visuals.css. */
 
@@ -35,7 +36,7 @@
   .wt-date {
     display: block;
     text-align: right;
-    padding-top: 6px;
+    padding-top: 4px;
     font-weight: 700;
     font-size: 0.95rem;
     font-variant-numeric: tabular-nums;
@@ -132,7 +133,7 @@
 }
 @keyframes wt-ring {
   0% {
-    box-shadow: 0 0 0 4px var(--c-bg), 0 0 0 4px rgba(255, 91, 56, 0.6);
+    box-shadow: 0 0 0 4px var(--c-bg), 0 0 0 4px var(--route-glow-soft);
   }
   70% {
     box-shadow: 0 0 0 4px var(--c-bg), 0 0 0 16px rgba(255, 91, 56, 0);
@@ -219,7 +220,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: 2px;
-  row-gap: 10px;
+  row-gap: 12px;
   align-items: center;
 }
 @media (min-width: 768px) {
@@ -232,7 +233,7 @@
   font-size: 0.8125rem;
   font-weight: 700;
   color: var(--c-fg);
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   border-bottom: 2px solid var(--c-fg);
   min-width: 0;
   overflow: hidden;
@@ -249,7 +250,7 @@
   grid-column: 1 / -1;
   font-size: 0.95rem;
   font-weight: 500;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 @media (min-width: 768px) {
   .gs-label {
@@ -265,7 +266,7 @@
   background: var(--bar, var(--c-accent));
 }
 .gs-bar-ongoing {
-  margin-right: 14px;
+  margin-right: 16px;
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
@@ -284,7 +285,7 @@
 /* Light bars (sunflower, lilac, sky) need a thin ink edge on white. */
 .gs-bar,
 .wm-seg {
-  box-shadow: inset 0 0 0 1.5px rgba(18, 18, 23, 0.18);
+  box-shadow: inset 0 0 0 1.5px var(--shadow-ink);
 }
 .dark .gs-bar,
 .dark .wm-seg {
@@ -296,7 +297,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   margin-inline: -20px;
   padding-inline: 20px;
 }
