@@ -59,11 +59,11 @@ Rungs: Trainee, Engineer, Senior, Lead, Director.
 
 1. **One rented floor.** You name the company. The people who came say why.
 2. **First customer.** They want a thing you do not sell. Yes, no, or half.
-3. **The cheque.** Money for a piece of the company. A bigger cheque means a smaller you.
+3. **The cheque.** Money for a piece of the company. A bigger cheque means a smaller you. Each round has two kinds. *Top price*: all the cash, and the investor takes a board seat. *Your terms*: a fifth less cash for the same piece, and no seat.
 4. **The knock.** Banyan's lawyer arrives. If Kabir runs it, it is personal.
 5. **The plane.** Paperplane copies you at half the price.
 6. **The kitchen.** Your team is tired, and they say it when you are not in the room.
-7. **The board.** If you own less than half and the board has lost faith, they vote on you.
+7. **The board.** If an investor has a seat, you own less than half and the board has lost faith, they vote on you. A founder who never sold a seat cannot be voted out, only bought out.
 
 ## Act 3. The new era (8 quarters, about 8 minutes)
 
@@ -73,6 +73,20 @@ Rungs: Trainee, Engineer, Senior, Lead, Director.
 4. **The regulator.** Heat you built up comes due.
 5. **The bid.** The strongest rival tries to buy you. If you own half or more, you simply refuse. If you own less, it goes to the last Vote.
 6. **The skyline.** One wide shot of the city at night. Lit windows are the people still with you.
+
+## Event pool (added 29 Dec 2026)
+
+The scenes above are fixed. Between them the game draws events from a bag, and no event repeats in one game. The bag was nearly as small as the number of draws, so every game showed the same events. It now holds about twice what one game uses.
+
+| Act | Fixed scenes | Bag events | Draws in one game |
+|---|---|---|---|
+| 1. The job | 6 | 23 | up to 10 |
+| 2. The company | 4 | 16 | up to 8 |
+| 3. The new era | 3 | 13 | up to 5 |
+
+New events come from the research report on careers, founders and comparable games: a mentor teaches you but a sponsor gets you promoted, work nobody sees counts for less, a stand-in boss rates by his own habit, flattery does nothing upward, pressure backfires, a co-founder argument, a flat month nobody needs you, the option pool, one customer who is a third of your income, rivals blaming AI for ordinary cuts, a claim nobody has tested, one researcher everybody wants, pricing per seat, a company of one, and renting your product's brain from Halo.
+
+Writing rules for events, from the copy audit: name the thing, end on what someone did, no line that says something was true or funny, and at most one "X. Y." closer on a screen.
 
 ## Endings (first match wins)
 

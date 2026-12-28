@@ -117,7 +117,7 @@ export function ArcadeCabinet({ className = "" }: { className?: string }) {
               <button
                 type="button"
                 onClick={() => launch(id, "learn")}
-                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-[14px] font-bold text-accent-text underline decoration-2 underline-offset-4 hover:text-fg"
+                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-left text-[14px] font-bold text-accent-text underline decoration-2 underline-offset-4 hover:text-fg"
               >
                 Learn mode: {meta.learns.toLowerCase()}
                 {learnDone > 0 ? (

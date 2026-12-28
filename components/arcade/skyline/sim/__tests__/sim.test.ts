@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CARDS } from "../cards";
-import { approachLocked, newGame, reviewParts, step } from "../game";
+import { OWN_TERMS, actions, approachLocked, boardVoteAt, hasBoard, newGame, reviewParts, step } from "../game";
 import type { State } from "../types";
-import { BOTS, legal, play } from "./bots";
+import { BOTS, jobBalanced, legal, planned, play } from "./bots";
 
 const seeds = (n: number) => Array.from({ length: n }, (_, i) => i * 7919 + 1);
 
@@ -92,6 +92,39 @@ describe("skyline rules", () => {
     expect(step(s, { t: "choose", i: 9 })).toBe(s);
     expect(approachLocked(s, "favour")).toBeTruthy();
   });
+
+  it("pays less for a round on your own terms, and seats no board", () => {
+    let s = newGame(11);
+    while (!(s.act === "company" && s.phase === "plan")) s = step(s, BOTS.balancedArm(s, Math.random));
+    const top = actions(s).find((a) => a.id === "raise")!;
+    const own = actions(s).find((a) => a.id === "raiseOwn")!;
+    expect(own.fx.cash).toBe(Math.round(top.fx.cash! * OWN_TERMS));
+    expect(own.fx.stake).toBe(top.fx.stake);
+    const kept = step(s, { t: "do", id: "raiseOwn" });
+    expect(kept.rounds).toBe(1);
+    expect(hasBoard(kept)).toBe(false);
+    const sold = step(s, { t: "do", id: "raise" });
+    expect(hasBoard(sold)).toBe(true);
+    // a second investor makes the board less patient
+    let twice = step(sold, { t: "next" });
+    while (twice.phase !== "plan") twice = step(twice, BOTS.balancedArm(twice, Math.random));
+    twice = step(twice, { t: "do", id: "raise" });
+    expect(boardVoteAt(twice)).toBeGreaterThan(boardVoteAt(sold));
+  });
+
+  it("never calls a board vote on a founder who kept the board", () => {
+    const can = (s: State, id: string) => legal(s).some((a) => a.t === "do" && a.id === id);
+    const only = (id: string) => planned({ leaveAt: 6, stance: 2, job: jobBalanced, co: (s) => (can(s, id) ? { t: "do", id } : { t: "skip" }) });
+    for (const seed of seeds(40)) {
+      const run = play(only("raiseOwn"), seed);
+      expect(run.bad, `seed ${seed}`).toBeNull();
+      expect(run.s.flags, `seed ${seed}`).not.toContain("boardvote");
+      expect(run.s.flags).not.toContain("seat");
+    }
+    // the same player selling board seats does get voted on
+    const voted = seeds(40).filter((seed) => play(only("raise"), seed).s.flags.includes("boardvote"));
+    expect(voted.length).toBeGreaterThan(10);
+  }, 60_000);
 
   it("keeps the balance findings true", () => {
     const avg = (name: string, f: (s: State) => number) => seeds(60).reduce((n, x) => n + f(play(BOTS[name], x).s), 0) / 60;

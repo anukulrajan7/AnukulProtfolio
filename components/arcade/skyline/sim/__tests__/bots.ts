@@ -79,7 +79,7 @@ export function planned(p: Plan): Bot {
   };
 }
 
-const jobBalanced = (s: State): Act => {
+export const jobBalanced = (s: State): Act => {
   if (s.stats.energy < 32) return { t: "do", id: "rest" };
   if (s.people.nisha.rel < 2) return { t: "do", id: "help", who: "nisha" };
   if (s.people.farah.rel < 1) return { t: "do", id: "help", who: "farah" };

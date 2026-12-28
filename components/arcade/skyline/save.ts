@@ -31,10 +31,12 @@ function write(key: string, v: unknown) {
 /** A saved game, or null if there is none or it does not look right. */
 export function loadGame(): State | null {
   const s = read(SAVE_KEY) as State | null;
-  if (!s || s.v !== 1 || !s.stats || !s.people || !s.rivals || s.phase === "end" || s.phase === "title") return null;
+  if (!s || s.v !== 1 || !s.stats || !s.people || !s.rivals || !Array.isArray(s.flags) || s.phase === "end" || s.phase === "title") return null;
   if (!Object.values(s.stats).every((n) => Number.isFinite(n))) return null;
   if (s.phase === "card" && !(s.card && CARD[s.card])) return null;
   if ((s.phase === "result" && !s.outcome) || (s.phase === "vote" && !s.vote) || (s.phase === "review" && !s.review)) return null;
+  // saves from before rounds had two kinds: every round then came with a board seat
+  if (s.rounds > 0 && !s.flags.includes("seat") && !s.flags.includes("own")) s.flags.push("seat");
   return s;
 }
 export const saveGame = (s: State) => write(SAVE_KEY, s);

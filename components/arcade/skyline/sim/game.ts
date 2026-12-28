@@ -414,6 +414,14 @@ export function raiseCash(s: State) {
   const val = 110 + s.stats.share * 26 + s.stats.product * 2;
   return Math.round((val * (ROUNDS[s.rounds] ?? 0)) / 100);
 }
+/** Keeping the board to yourself costs this much of the price. */
+export const OWN_TERMS = 0.8;
+/** True once an investor sits on your board. Only then can a board vote happen. */
+export const hasBoard = (s: State) => s.flags.includes("seat");
+/** Investors on your board: one for each round sold at the top price. */
+export const boardSeats = (s: State) => s.flags.filter((f) => f.startsWith("seat")).length;
+/** Under this much trust the board votes on you, if you own less than half. More investors, less patience. */
+export const boardVoteAt = (s: State) => 25 + 8 * Math.max(0, boardSeats(s) - 1);
 
 /** Money in and out this coming quarter if nothing else happens. */
 export function forecast(s: State) {
@@ -463,7 +471,7 @@ function endCompanyQuarter(s: State) {
   }
   s.stats.heat = round1(clamp(s.stats.heat - 1.5, 0, 100));
   if (s.stats.heat >= 50) s.stats.reach = round1(clamp(s.stats.reach - 3, 0, 100));
-  if (s.rounds > 0) s.stats.trust = round1(clamp(s.stats.trust + (s.flow >= 0 ? 4 : s.flow < -15 ? -8 : -4), 0, 100));
+  if (hasBoard(s)) s.stats.trust = round1(clamp(s.stats.trust + (s.flow >= 0 ? 4 : s.flow < -15 ? -8 : -4), 0, 100));
   if (s.threat) {
     s.threat.in--;
     if (s.threat.in <= 0) return land(s);
@@ -500,7 +508,7 @@ function afterCompanyQuarter(s: State) {
     note(s, "The money ran out.");
     return finish(s, "runway");
   }
-  if (s.rounds > 0 && s.stats.stake < 50 && s.stats.trust < 25 && !s.flags.includes("boardvote")) {
+  if (hasBoard(s) && s.stats.stake < 50 && s.stats.trust < boardVoteAt(s) && !s.flags.includes("boardvote")) {
     s.flags.push("boardvote");
     return startVote(s, "board");
   }
@@ -568,12 +576,14 @@ export function actions(s: State): ActionInfo[] {
   const d = draft(s);
   const raise = raiseCash(s);
   const sold = round1((s.stats.stake * (ROUNDS[s.rounds] ?? 0)) / 100);
+  const noRaise = s.rounds >= ROUNDS.length ? "No rounds left" : hasBoard(s) && s.stats.trust < 30 ? "The board won't back it" : null;
   const list: ActionInfo[] = [
     { id: "build", label: "Build", help: "Makes the product better.", group: "company", fx: { product: d.build } },
     { id: "sell", label: "Sell", help: "More people hear about you.", group: "company", fx: { reach: d.sell, cash: 4 } },
     { id: "hire", label: "Hire two people", help: "Faster work, and more pay every quarter.", group: "company", fx: { team: 2, cash: -9 }, locked: s.stats.cash >= 9 ? null : "Needs ₹9L" },
     { id: "care", label: "Look after the team", help: "Morale changes how fast everything goes.", group: "company", fx: { morale: 12, cash: -4 }, locked: s.stats.cash >= 4 ? null : "Needs ₹4L" },
-    { id: "raise", label: "Raise money", help: "Cash now, for a piece of the company forever.", group: "company", fx: { cash: raise, stake: -sold }, locked: s.rounds >= ROUNDS.length ? "No rounds left" : s.stats.trust < 30 ? "The board won't back it" : null },
+    { id: "raise", label: "Raise at the top price", help: hasBoard(s) ? "Most cash. One more investor on the board, and it loses patience sooner." : "Most cash. The investor takes a board seat, and a board can vote you out.", group: "company", fx: { cash: raise, stake: -sold }, locked: noRaise },
+    { id: "raiseOwn", label: "Raise on your terms", help: "A fifth less cash for the same piece. No new board seat.", group: "company", fx: { cash: Math.round(raise * OWN_TERMS), stake: -sold }, locked: noRaise },
     { id: "trim", label: "Let two people go", help: "Saves pay. Everyone notices.", group: "company", fx: { team: -2, morale: -14 }, locked: s.stats.team > 3 ? null : "Team is too small" },
     { id: "undercut", label: "Price war", help: "Takes strength from a rival. Costs you margin.", group: "fight", target: "rival", fx: { cash: -22, heat: 5 }, locked: s.stats.cash >= 22 ? null : "Needs ₹22L" },
     { id: "poach", label: "Hire their best", help: "Their loss, your product. They will be angry.", group: "fight", target: "rival", fx: { cash: -18, product: 4, heat: 3 }, locked: s.stats.cash >= 18 ? null : "Needs ₹18L" },
@@ -669,11 +679,18 @@ function doAction(s: State, id: string, who?: PersonId | RivalId) {
     s.shield = true;
     text = "You will be ready when it comes.";
     sound = "block";
-  } else if (id === "raise") {
+  } else if (id === "raise" || id === "raiseOwn") {
+    const own = `You now own ${Math.round(s.stats.stake + (fx.stake ?? 0))}% of ${s.company}.`;
     s.rounds++;
-    s.stats.trust = Math.max(s.stats.trust, 55);
-    text = `The money is in by Thursday. You now own ${Math.round(s.stats.stake + (fx.stake ?? 0))}% of ${s.company}.`;
-    note(s, `Raised ₹${fx.cash}L.`);
+    if (id === "raise") {
+      text = `The money is in by Thursday. ${own} ${hasBoard(s) ? "The board grows by one chair." : "The investor takes a seat on your board."}`;
+      s.flags.push(hasBoard(s) ? `seat${boardSeats(s) + 1}` : "seat");
+      s.stats.trust = Math.max(s.stats.trust, 55);
+    } else {
+      if (!s.flags.includes("own")) s.flags.push("own");
+      text = `Less money, and it takes a month longer. ${own} ${hasBoard(s) ? "No new chair at the board table." : "The only chair at the board table is yours."}`;
+    }
+    note(s, `Raised ₹${fx.cash}L${id === "raise" ? " at the top price" : " on your own terms"}.`);
     sound = "cash";
   }
 

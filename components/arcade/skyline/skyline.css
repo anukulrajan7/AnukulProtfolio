@@ -94,6 +94,12 @@
 .sk-note { font-size: 15px; padding: 8px 12px; background: var(--surface); border-radius: 8px; }
 .sk-last { font-family: var(--font-display); font-weight: 700; font-size: 20px; padding-left: 12px; border-left: 4px solid var(--sun); }
 .sk-list { display: grid; gap: 4px; padding-left: 20px; list-style: disc; font-size: 15px; }
+.sk-ends-box { display: grid; gap: 4px; }
+.sk-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px 12px; padding: 0; list-style: none; font-size: 14px; }
+.sk-ends li[data-found="1"] { font-weight: 700; }
+.sk-ends li[data-found="1"] > span { color: var(--mint-text); }
+.sk-ends li[data-found="0"] { color: var(--muted); }
+.sk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sk-who { display: flex; gap: 12px; align-items: center; }
 .sk-face { width: 48px; height: 48px; flex: none; }
 .sk-title { display: grid; gap: 12px; }

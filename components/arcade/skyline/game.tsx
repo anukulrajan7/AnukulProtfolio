@@ -8,7 +8,7 @@ import { Scene } from "./scene";
 import { CARD } from "./sim/cards";
 import {
   ATTACKS, BARS, LIVE_SHARE, PEOPLE, QUIT_AT, PERSON_IDS, RIVALS, RIVAL_IDS, RUNGS,
-  actQuarters, actions, approachLocked, attitude, buyPrice, chips, forecast, newGame, overloaded, reviewParts, step, targetLocked, wants,
+  actQuarters, actions, approachLocked, attitude, boardVoteAt, buyPrice, chips, forecast, hasBoard, newGame, overloaded, reviewParts, step, targetLocked, wants,
   type ActionInfo,
 } from "./sim/game";
 import type { Act, Approach, Chip, Choice, EndId, Fx, PersonId, RivalId, SceneView, State } from "./sim/types";
@@ -25,6 +25,17 @@ const ENDINGS: Record<EndId, { title: string; line: string; text: string }> = {
   skyline: { title: "Skyline", line: "Tallest in the city. Mostly dark.", text: "You won the city. Fewer people are in it with you." },
   standing: { title: "Still Standing", line: "Not the whole skyline. Open in the morning.", text: "The new era came and you are still here." },
 };
+/** Shown for endings not found yet. Says where to look, not what happens. */
+const HINTS: Record<EndId, string> = {
+  corner: "Stay where you started.",
+  runway: "Run out of something.",
+  shown: "Lose a vote.",
+  cheque: "Say yes to a number.",
+  lights: "Win, and keep your people.",
+  skyline: "Win, whatever it costs.",
+  standing: "Last until the end.",
+};
+const END_IDS = Object.keys(ENDINGS) as EndId[];
 const HOW: { id: Approach; label: string; help: string }[] = [
   { id: "numbers", label: "Show the numbers", help: "Works on people who want evidence." },
   { id: "promise", label: "Make a promise", help: "Works on people who care about the team." },
@@ -284,6 +295,28 @@ function Face({ id }: { id: PersonId }) {
   );
 }
 
+function Endings({ found, now }: { found: string[]; now?: EndId }) {
+  const n = END_IDS.filter((id) => found.includes(id)).length;
+  return (
+    <div className="sk-ends-box">
+      <h3 className="sk-sub">Endings found: {n} of {END_IDS.length}</h3>
+      <ul className="sk-ends">
+        {END_IDS.map((id) =>
+          found.includes(id) ? (
+            <li key={id} data-found="1">
+              <span aria-hidden="true">✓</span> {ENDINGS[id].title}{id === now ? " (this one)" : ""}
+            </li>
+          ) : (
+            <li key={id} data-found="0">
+              <span aria-hidden="true">?</span> <span className="sk-sr">Not found yet: </span>{HINTS[id]}
+            </li>
+          ),
+        )}
+      </ul>
+    </div>
+  );
+}
+
 /* ------------------------------ HUD ------------------------------ */
 
 function Hud({ s, prefs, setPref, onMenu }: { s: State; prefs: Prefs; setPref: (p: Prefs) => void; onMenu: () => void }) {
@@ -327,7 +360,7 @@ function Hud({ s, prefs, setPref, onMenu }: { s: State; prefs: Prefs; setPref: (
           <Meter label="Morale" v={st.morale} warn={st.morale < 35} />
           <Meter label="Team" v={st.team} max={20} warn={overloaded(s)} />
           <Meter label="You own" v={st.stake} text={`${Math.round(st.stake)}%`} warn={st.stake < 50} />
-          {s.rounds > 0 ? <Meter label="Board trust" v={st.trust} warn={st.trust < 35} /> : null}
+          {hasBoard(s) ? <Meter label="Board trust" v={st.trust} warn={st.trust < boardVoteAt(s) + 10} /> : null}
           <Meter label="Heat" v={st.heat} warn={st.heat >= 40} />
         </div>
       )}
@@ -371,9 +404,8 @@ function Title({ begin }: { begin: (sound: boolean, saved: State | null, name: s
         <button type="button" className={`sk-btn ${saved ? "" : "sk-primary"}`} onClick={() => begin(true, null, name)}>{saved ? "New game with sound" : "Play with sound"}</button>
         <button type="button" className="sk-btn" onClick={() => begin(false, null, name)}>{saved ? "New game without sound" : "Play without sound"}</button>
       </div>
-      <p className="sk-small">
-        Number keys pick, Enter goes on, Esc opens the menu.{seen.length ? ` Endings found: ${seen.length} of 7.` : ""}
-      </p>
+      <p className="sk-small">Number keys pick, Enter goes on, Esc opens the menu.</p>
+      {seen.length ? <Endings found={seen} /> : null}
     </div>
   );
 }
@@ -488,6 +520,9 @@ function Plan({ s, send }: { s: State; send: Send }) {
       <p className="sk-kicker">Your quarter</p>
       <h2 className="sk-h">{s.slots === 1 ? "One thing left to do" : `Pick ${s.slots} things to do`}</h2>
       {s.act === "job" ? <ReviewBar s={s} /> : s.stats.morale < QUIT_AT && s.stats.team > 2 ? <p className="sk-note">! Morale is so low that one person leaves every quarter. Look after the team.</p> : overloaded(s) ? <p className="sk-note">! Too much work for this team. Morale falls 5 each quarter until you hire.</p> : null}
+      {s.act !== "job" && hasBoard(s) && s.stats.stake < 50 && s.stats.trust < boardVoteAt(s) + 10 && !s.flags.includes("boardvote") ? (
+        <p className="sk-note">! Board trust is {Math.round(s.stats.trust)}. Under {boardVoteAt(s)} they vote on replacing you. It rises in any quarter you do not lose money.</p>
+      ) : null}
       <div className="sk-tabs" role="tablist">
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className="sk-tab" onClick={() => setTab(t.id)}>
@@ -655,13 +690,13 @@ function End({ s, again }: { s: State; again: () => void }) {
       ) : (
         <p className="sk-note">You left as {RUNGS[s.rung]} after {s.q} quarters.</p>
       )}
-      <h3 className="sk-sub">How it went</h3>
-      <ul className="sk-list">{s.log.filter((l) => !l.startsWith("Stopped")).slice(-10).map((l, i) => <li key={i}>{l}</li>)}</ul>
-      <p className="sk-small">Endings found: {new Set([...seen, s.end!]).size} of 7.</p>
       <div className="sk-row">
         <button type="button" data-enter className="sk-btn sk-primary" onClick={again}>Play again</button>
         <Link className="sk-btn" href="/arcade">Back to the arcade</Link>
       </div>
+      <h3 className="sk-sub">How it went</h3>
+      <ul className="sk-list">{s.log.filter((l) => !l.startsWith("Stopped")).slice(-10).map((l, i) => <li key={i}>{l}</li>)}</ul>
+      <Endings found={[...seen, s.end!]} now={s.end!} />
     </>
   );
 }
