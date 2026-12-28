@@ -13,7 +13,7 @@ export const ERA_QUARTERS = 8;
 /** Share sold in each funding round, in percent of what you still hold. */
 export const ROUNDS = [24, 22, 18, 15];
 /** Share that wins. Shown to the player from the first day of Act 2. */
-export const LIVE_SHARE = 37;
+export const LIVE_SHARE = 34;
 /** Lakh earned per quarter for each percent of the market. */
 export const INCOME = 2.6;
 /** Below this morale, one person leaves every quarter. */
@@ -423,6 +423,9 @@ export const boardSeats = (s: State) => s.flags.filter((f) => f.startsWith("seat
 /** Under this much trust the board votes on you, if you own less than half. More investors, less patience. */
 export const boardVoteAt = (s: State) => 25 + 8 * Math.max(0, boardSeats(s) - 1);
 
+/** Quarters of cash left at the current rate, or 99 when you are not losing money. */
+export const runway = (s: State) => (forecast(s) < 0 ? Math.max(0, s.stats.cash) / -forecast(s) : 99);
+
 /** Money in and out this coming quarter if nothing else happens. */
 export function forecast(s: State) {
   const perHead = s.stance === "replace" ? 4.4 : s.stance === "arm" ? 6.2 : 5.5;
@@ -698,16 +701,17 @@ function doAction(s: State, id: string, who?: PersonId | RivalId) {
   apply(s, fx);
   s.slots--;
   if (s.phase !== "end") outcome(s, title, text, fx, sound);
+  // burnout costs the rest of the quarter, and from the second time people notice. It never ends the game.
   if (s.act === "job" && s.stats.energy <= 0) {
-    if (s.flags.includes("burnt")) {
-      note(s, "Burned out.");
-      finish(s, "runway");
-    } else {
+    const again = s.flags.includes("burnt");
+    if (!again) {
       s.flags.push("burnt");
-      s.slots = 0;
-      apply(s, { energy: 20 });
-      outcome(s, "Burnout", "You wake up at your desk. The doctor says two weeks. There may not be a second warning.", { energy: 20 }, "warn");
+      note(s, `Burned out in quarter ${s.q}.`);
     }
+    s.slots = 0;
+    const rest: Fx = again ? { energy: 20, seen: -4 } : { energy: 20 };
+    apply(s, rest);
+    outcome(s, "Burnout", again ? "Your desk again, and the same doctor. Two more weeks. People have started to plan around you." : "You wake up at your desk. The doctor says two weeks. The rest of this quarter is gone.", rest, "warn");
   }
 }
 

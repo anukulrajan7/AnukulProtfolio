@@ -94,6 +94,9 @@
 .sk-note { font-size: 15px; padding: 8px 12px; background: var(--surface); border-radius: 8px; }
 .sk-last { font-family: var(--font-display); font-weight: 700; font-size: 20px; padding-left: 12px; border-left: 4px solid var(--sun); }
 .sk-list { display: grid; gap: 4px; padding-left: 20px; list-style: disc; font-size: 15px; }
+.sk-how { display: grid; gap: 4px; padding: 12px; background: var(--surface); border-radius: 10px; }
+.sk-steps { list-style: decimal; }
+.sk-coach { background: #e6e9ff; border-left: 4px solid var(--cobalt); }
 .sk-ends-box { display: grid; gap: 4px; }
 .sk-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px 12px; padding: 0; list-style: none; font-size: 14px; }
 .sk-ends li[data-found="1"] { font-weight: 700; }

@@ -435,6 +435,55 @@ export class SkylineAudio {
 
   /* ---------------- sound effects ---------------- */
 
+  /** A sung "faa" that falls away: a breath of noise, then a saw voice through three vowel filters. For things going wrong. */
+  private faa(t: number, gain = 0.5) {
+    const ac = this.ac;
+    if (!ac || this.active + 2 > 24) return;
+    this.noiseBurst(this.fxBus, t, "highpass", 2800, 2200, 0.12, gain * 0.3, 0.7, 0.02);
+    const start = t + 0.08;
+    const end = start + 0.9;
+    const osc = ac.createOscillator();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(370, start);
+    osc.frequency.setValueAtTime(370, start + 0.16);
+    osc.frequency.exponentialRampToValueAtTime(115, end);
+    const wob = ac.createOscillator();
+    wob.frequency.value = 6.5;
+    const depth = ac.createGain();
+    depth.gain.value = 8;
+    wob.connect(depth);
+    depth.connect(osc.frequency);
+    const env = ac.createGain();
+    env.gain.setValueAtTime(0.0001, start);
+    env.gain.exponentialRampToValueAtTime(gain, start + 0.04);
+    env.gain.setValueAtTime(gain, start + 0.5);
+    env.gain.exponentialRampToValueAtTime(0.0001, end);
+    const nodes: AudioNode[] = [osc, wob, depth, env];
+    // the three resonances of an open "aa"
+    for (const [f, q, amp] of [[760, 6, 1], [1180, 8, 0.6], [2600, 8, 0.15]]) {
+      const band = ac.createBiquadFilter();
+      band.type = "bandpass";
+      band.frequency.value = f;
+      band.Q.value = q;
+      const g = ac.createGain();
+      g.gain.value = amp;
+      osc.connect(band);
+      band.connect(g);
+      g.connect(env);
+      nodes.push(band, g);
+    }
+    env.connect(this.fxBus);
+    this.active += 2;
+    osc.onended = () => {
+      this.active -= 2;
+      nodes.forEach((n) => this.drop(n));
+    };
+    osc.start(start);
+    wob.start(start);
+    osc.stop(end + 0.05);
+    wob.stop(end + 0.05);
+  }
+
   private silence() {
     const ac = this.ac;
     if (!ac) return;
@@ -475,8 +524,8 @@ export class SkylineAudio {
       }
       case "fail":
         tn(0, 95, 60, 0.14, 0.22);
-        tn(0.2, 90, 58, 0.18, 0.22);
         this.noiseBurst(fx, now, "lowpass", 300, 300, 0.06, 0.12);
+        this.faa(now + 0.16);
         this.silence();
         break;
       case "secret":
@@ -518,8 +567,9 @@ export class SkylineAudio {
         [53, 65, 69, 72].forEach((m) => this.keys(fx, now + 0.7, m, 1.8, 0.08));
         break;
       case "lose":
-        [74, 69, 65, 62].forEach((m, i) => this.keys(fx, now + i * 0.3, m, 0.6, 0.1));
-        [50, 57, 62].forEach((m) => this.keys(fx, now + 1.2, m, 2, 0.09));
+        this.faa(now);
+        [74, 69, 65, 62].forEach((m, i) => this.keys(fx, now + 1 + i * 0.3, m, 0.6, 0.1));
+        [50, 57, 62].forEach((m) => this.keys(fx, now + 2.2, m, 2, 0.09));
         this.silence();
         break;
     }

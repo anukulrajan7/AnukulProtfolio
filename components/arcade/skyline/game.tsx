@@ -7,8 +7,8 @@ import { addEnding, clearGame, loadEndings, loadGame, loadPrefs, saveGame, saveP
 import { Scene } from "./scene";
 import { CARD } from "./sim/cards";
 import {
-  ATTACKS, BARS, LIVE_SHARE, PEOPLE, QUIT_AT, PERSON_IDS, RIVALS, RIVAL_IDS, RUNGS,
-  actQuarters, actions, approachLocked, attitude, boardVoteAt, buyPrice, chips, forecast, hasBoard, newGame, overloaded, reviewParts, step, targetLocked, wants,
+  ATTACKS, BARS, ERA_QUARTERS, LIVE_SHARE, PEOPLE, QUIT_AT, PERSON_IDS, RIVALS, RIVAL_IDS, RUNGS,
+  actQuarters, actions, approachLocked, attitude, boardVoteAt, buyPrice, chips, forecast, hasBoard, newGame, overloaded, reviewParts, runway, step, targetLocked, wants,
   type ActionInfo,
 } from "./sim/game";
 import type { Act, Approach, Chip, Choice, EndId, Fx, PersonId, RivalId, SceneView, State } from "./sim/types";
@@ -404,6 +404,15 @@ function Title({ begin }: { begin: (sound: boolean, saved: State | null, name: s
         <button type="button" className={`sk-btn ${saved ? "" : "sk-primary"}`} onClick={() => begin(true, null, name)}>{saved ? "New game with sound" : "Play with sound"}</button>
         <button type="button" className="sk-btn" onClick={() => begin(false, null, name)}>{saved ? "New game without sound" : "Play without sound"}</button>
       </div>
+      <div className="sk-how">
+        <h3 className="sk-sub">How it works</h3>
+        <ol className="sk-list sk-steps">
+          <li>One turn is three months. Something happens, then you pick two things to do.</li>
+          <li>Every button shows what it will change before you press it. Green goes up, red goes down.</li>
+          <li>Every second turn your work is reviewed. Score enough and you go up a floor.</li>
+          <li>Later you can leave and start a company. Nothing ends the game early while you have a job.</li>
+        </ol>
+      </div>
       <p className="sk-small">Number keys pick, Enter goes on, Esc opens the menu.</p>
       {seen.length ? <Endings found={seen} /> : null}
     </div>
@@ -481,6 +490,7 @@ function Plan({ s, send }: { s: State; send: Send }) {
   const [aim, setAim] = useState<ActionInfo | null>(null);
   const [sure, setSure] = useState(false);
   const shown = list.filter((a) => tabs.find((t) => t.id === tab)!.groups.includes(a.group));
+  const left = s.act === "job" ? 99 : runway(s);
 
   if (aim) {
     const ids: (PersonId | RivalId)[] = aim.target === "person" ? PERSON_IDS : RIVAL_IDS;
@@ -520,6 +530,10 @@ function Plan({ s, send }: { s: State; send: Send }) {
       <p className="sk-kicker">Your quarter</p>
       <h2 className="sk-h">{s.slots === 1 ? "One thing left to do" : `Pick ${s.slots} things to do`}</h2>
       {s.act === "job" ? <ReviewBar s={s} /> : s.stats.morale < QUIT_AT && s.stats.team > 2 ? <p className="sk-note">! Morale is so low that one person leaves every quarter. Look after the team.</p> : overloaded(s) ? <p className="sk-note">! Too much work for this team. Morale falls 5 each quarter until you hire.</p> : null}
+      {coach(s) ? <p className="sk-note sk-coach">{coach(s)}</p> : null}
+      {s.act !== "job" && left < 3 ? (
+        <p className="sk-note">! {left < 1 ? "The money runs out this quarter" : `Money for about ${Math.floor(left)} more ${Math.floor(left) === 1 ? "quarter" : "quarters"}`}. Sell, raise money, or let two people go.{s.flags.includes("bridge") ? " The emergency loan is already used." : ""}</p>
+      ) : null}
       {s.act !== "job" && hasBoard(s) && s.stats.stake < 50 && s.stats.trust < boardVoteAt(s) + 10 && !s.flags.includes("boardvote") ? (
         <p className="sk-note">! Board trust is {Math.round(s.stats.trust)}. Under {boardVoteAt(s)} they vote on replacing you. It rises in any quarter you do not lose money.</p>
       ) : null}
@@ -538,6 +552,7 @@ function Plan({ s, send }: { s: State; send: Send }) {
               <span className="sk-choice-l">{a.label}</span>
               <span className="sk-help">{a.help}</span>
               {a.locked ? <span className="sk-lock">Locked: {a.locked}</span> : <Chips list={chips(a.fx as Fx)} />}
+              {!a.locked && s.act === "job" && s.stats.energy + (a.fx.energy ?? 0) <= 0 ? <span className="sk-lock">! Too tired: this would burn you out and end your quarter. Rest first.</span> : null}
             </span>
           </button>
         ))}
@@ -552,6 +567,17 @@ function Plan({ s, send }: { s: State; send: Send }) {
       </div>
     </>
   );
+}
+
+/** One plain line for the first turns of each act. Gone once the player has seen how it goes. */
+function coach(s: State): string | null {
+  if (s.act === "job" && s.rung === 0 && s.q <= 2)
+    return s.slots === 2
+      ? "Start here: Do good work and Be seen both count in your review. Help someone to make a friend who will speak for you."
+      : "One more. Keep an eye on Energy: under 15 you only get one thing a turn, so Rest before then.";
+  if (s.act === "company" && s.q <= 2) return `Now it is your money. Build makes the product better, Sell finds customers, and both grow your market share. Reach ${LIVE_SHARE}% and you win.`;
+  if (s.act === "era" && s.q <= 1) return `Rivals get stronger every turn now. Hold ${LIVE_SHARE}% of the market when quarter ${ERA_QUARTERS} ends and the skyline is yours.`;
+  return null;
 }
 
 function ReviewBar({ s }: { s: State }) {

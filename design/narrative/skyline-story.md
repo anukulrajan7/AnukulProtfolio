@@ -24,7 +24,7 @@ Status: first draft, 2 Dec 2026. Structure follows the `team-narrative` skill (b
 | **Halo Labs** | Low, windowless, humming | AI that does office work | Buys people, then companies |
 | **Yours** | One rented floor, then more | Your idea from the side project | You decide |
 
-**Rules of the world.** Market shares never add up to more than 100; the rest belongs to small companies. From quarter 3, a rival under 3% share closes. Every attack is announced one quarter before it lands. When your morale is under 25 and you have more than two people, one person quits every quarter.
+**Rules of the world.** Market shares never add up to more than 100; the rest belongs to small companies. From quarter 3, a rival under 3% share closes. Every attack is announced one quarter before it lands. When your morale is under 25 and you have more than two people, one person quits every quarter. Burning out at Banyan costs the rest of that quarter, and from the second time some of how much you are seen; it never ends the game. You win at 34% of the market, which the game shows from the first day of your company.
 
 ## Cast
 
@@ -93,11 +93,11 @@ Writing rules for events, from the copy audit: name the thing, end on what someo
 | Ending | When | Last line |
 |---|---|---|
 | **Corner Office** | You stay at Banyan | "The view is good. The tree needs water." |
-| **Out of Runway** | Cash runs out, or you burn out | "You keep the badge. It still opens nothing." |
+| **Out of Runway** | Cash runs out | "You keep the badge. It still opens nothing." |
 | **Shown Out** | Your board removes you, or the bid wins | "They kept the name. It was yours." |
 | **The Cheque** | You sell | "More money than floor one ever imagined. Quiet, though." |
-| **Skyline, Lights On** | Share 37% or more, morale 55 or more | "Every window is somebody. You know most of their names." |
-| **Skyline** | Share 37% or more | "Tallest in the city. Mostly dark." |
+| **Skyline, Lights On** | Share 34% or more, morale 55 or more | "Every window is somebody. You know most of their names." |
+| **Skyline** | Share 34% or more | "Tallest in the city. Mostly dark." |
 | **Still Standing** | Anything else | "Not the whole skyline. Open in the morning." |
 
 ## True answers (so nothing contradicts)
